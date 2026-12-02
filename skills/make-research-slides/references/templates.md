@@ -2,7 +2,7 @@
 
 ## Typst deck
 
-Every content slide is a title (noun phrase), a lead (noun phrase: what the figure is) and the evidence. Figures are compiled separately (draw-typst-figure) at the slot size, 12.33 × 4.9 in, and placed as PDFs. Titles and leads stay here, editable.
+Every content slide is a title (noun phrase), a lead (noun phrase: what the figure is) and the evidence. Figures are compiled separately (typst skill) at the slot size, 12.33 × 4.9 in, and placed as PDFs. Titles and leads stay here, editable.
 
 ```typst
 #let ink = rgb("#2B2A27")      // warm near-black

@@ -15,6 +15,16 @@ The authoritative number is the template itself: put `\showthe\linewidth` (or `\
 
 Height: width / 1.618 is a sane default; shorter for single-row line plots, taller for small multiples.
 
+Screens:
+
+| Medium | Width | Text at displayed size |
+|---|---|---|
+| Paper (above) | `\linewidth` | 7–9 pt, never below 6 pt |
+| Slide figure slot (13.33 × 7.5 in slide) | 12.33 × 4.9 in | ≥ 18 pt |
+| Blog, docs site, README | the content column, measured in dev tools (often 650–800 CSS px) | 14–16 px, never below 12 px |
+| Phone check | 375 CSS px | still ≥ 12 px |
+| Open Graph / social card | 1200 × 630 px | readable at 600 px wide |
+
 ## Palette
 
 Calm, warm and muted, inspired by Anthropic's visual identity: warm neutrals, a clay accent for the focus, and a few soft hues that each carry a fixed meaning. Neither loud (saturated, neon, every element a different color) nor monochrome (black-and-white wireframes with a single accent): color should show structure.
@@ -41,7 +51,7 @@ Fills are the same hue lightened to about 85–90%. Rules:
 - One focus per figure and slide; color keeps its meaning across the whole paper and talk: clay is always "ours / the new thing", brick is always "bad".
 - No red-vs-green pairs and no saturated red as emphasis: red reads as "the wrong one", and red–green fails for color-vision deficiency. Clay next to sky is the safe main pair.
 
-## matplotlib defaults (fallback for dense data; Typst is the default, see draw-typst-figure)
+## matplotlib defaults (fallback for dense data; Typst is the default, see the typst skill)
 
 ```python
 import matplotlib as mpl

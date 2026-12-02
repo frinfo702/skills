@@ -6,7 +6,7 @@ Versions as of 2026-11; check for newer ones (SKILL.md) and keep cetz in step wi
 
 ```typst
 // Shared look for every figure in one talk or paper. Change here, not per figure.
-// Calm warm palette with fixed meanings (make-research-figure references/specs.md).
+// Calm warm palette with fixed meanings (figures skill, references/specs.md).
 #let ink = rgb("#2B2A27")       // text, lines (warm near-black)
 #let ink-soft = rgb("#5E5D59")  // outlines of neutral boxes, secondary labels
 #let muted = rgb("#8F8D86")     // secondary text, axes
@@ -35,6 +35,14 @@ Versions as of 2026-11; check for newer ones (SKILL.md) and keep cetz in step wi
   set page(width: width, height: height, margin: 0pt, fill: white)
   set text(font: font, size: 8pt, fill: ink)
   set align(center + horizon)
+  body
+}
+
+// Web figure: width = the content column in CSS px; solid background so it survives dark mode.
+#let px = 0.75pt   // 1 CSS px at 96 ppi
+#let web-fig(body, width: 720 * px) = {
+  set page(width: width, height: auto, margin: 16 * px, fill: paper)
+  set text(font: font, size: 15 * px, fill: ink, hyphenate: false)
   body
 }
 ```

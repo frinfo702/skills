@@ -1,7 +1,7 @@
 ---
 name: make-research-slides
 description: >-
-  Plan, build and review slide decks for research and development talks: lab seminars, conference talks, paper reading sessions, progress reports, and design or PR walkthroughs. Covers the storyline, a noun-phrase title and a one-line lead per slide, how to write slide text, the evidence on each slide, where numbers and explanations go, text sizes, and assembling the deck in Typst. Use together with make-research-figure (what each figure shows) and draw-typst-figure (drawing it). Trigger even when the skill is not named, e.g. "スライド作って", "発表資料", "ゼミ発表", "輪読の資料", "進捗報告のスライド", "学会発表", "このスライドどう？", "/make-research-slides".
+  Plan, build and review slide decks for research and development talks: lab seminars, conference talks, paper reading sessions, progress reports, and design or PR walkthroughs. Covers the storyline, a noun-phrase title and a one-line lead per slide, how to write slide text, the evidence on each slide, where numbers and explanations go, text sizes, and assembling the deck in Typst. Use together with the figures skill (what each figure shows) and the typst skill (drawing it). Trigger even when the skill is not named, e.g. "スライド作って", "発表資料", "ゼミ発表", "輪読の資料", "進捗報告のスライド", "学会発表", "このスライドどう？", "/make-research-slides".
 ---
 
 # make-research-slides
@@ -13,7 +13,7 @@ A talk moves one idea from the speaker to the audience. Each slide names its top
 | Where | What goes there |
 |---|---|
 | **Slide text** (title, lead line) | what each figure is and how its evidence was obtained, definitions, the takeaway. Not a reading of numbers the figure already shows. Written in the talk's language; edited in the deck. |
-| **Figure image and tables** | only what is needed to read them: names, axis labels, legends, data, table headers and cells. English. No title, caption, notes or highlighted numbers (make-research-figure). |
+| **Figure image and tables** | only what is needed to read them: names, axis labels, legends, data, table headers and cells. English. No title, caption, notes or highlighted numbers (the figures skill). |
 | **Speaker** | explanations, caveats, the story between slides. |
 | **Backup slides** | details for Q&A: full tables, setups, ablations. |
 
@@ -24,7 +24,7 @@ When a figure needs a sentence to be understood, the sentence goes in the slide 
 1. **Frame.** Ask for (or infer) the audience, the length, the setting (seminar, conference, progress report) and the one takeaway sentence. Everything else serves that sentence.
 2. **Outline first.** Write the deck as a list of slides, each a title, a lead and the point the slide makes, and check that the points alone tell the whole story. Show this outline before building anything; restructuring a list is cheap, restructuring slides is not. Rough budget: one slide per minute, fewer when slides carry dense figures.
 3. **Evidence per slide.** For each claim, pick what proves it: a diagram, a plot, a small table, an example, a demo. A slide without evidence is a speaker note; a slide with two pieces of evidence for two claims is two slides.
-4. **Figures.** Make them with make-research-figure and draw-typst-figure, at the slot size of the deck (`references/templates.md`), so they are placed at 100%.
+4. **Figures.** Make them with the figures and typst skills, at the slot size of the deck (`references/templates.md`), so they are placed at 100%.
 5. **Assemble** in Typst (default) or hand the user the outline, the slide text and the figure files for Keynote, PowerPoint or Google Slides (figures as SVG, or PNG at 200+ ppi).
 6. **Check** with the checklist, by rendering every slide to PNG and looking at it.
 
@@ -48,7 +48,7 @@ The last slide of the talk restates the takeaway; it stays on screen during ques
 - **Distracted-viewer test.** Someone who looks up for three seconds knows what the figure is from the title and the lead, and sees the point in the highlighted part of the figure.
 - **Numbers stay where they are.** Data values live in the figure or table; no annotations or highlighted numbers are added to the image, and slide text does not read them back.
 - **Text.** Title about 30 pt, lead line 24 pt, nothing below 18 pt. A slide with a figure has no text besides the title and the lead line, or at most three short bullets instead of a figure.
-- **Calm warm color.** Anthropic-inspired: warm near-black text, sand-filled boxes for what is not the point, clay for ours or the new thing, soft sky / olive / ochre for other roles, and the same meanings in figures, tables and text (palette in make-research-figure `references/specs.md`). Neither loud nor monochrome. No red for emphasis: red means something bad.
+- **Calm warm color.** Anthropic-inspired: warm near-black text, sand-filled boxes for what is not the point, clay for ours or the new thing, soft sky / olive / ochre for other roles, and the same meanings in figures, tables and text (palette in the figures skill's `references/specs.md`). Neither loud nor monochrome. No red for emphasis: red means something bad.
 - **References as numbers.** Cite papers, code, datasets and other sources in the text as `[n]`, numbered in order of first appearance, and list them all on one references slide at the very end of the deck, in that order. Do not write author names, years or URLs in the slide text or in figures; the number is enough on the slide, and the audience can look it up at the end. One source keeps one number throughout. The references slide is titled "References" (参考文献); it is the one slide allowed a bare label as its title, and it has no lead.
 - **Practical.** 16:9, slide numbers, high contrast, the deck's font covers the talk's language (Latin font first, then a Japanese font).
 
