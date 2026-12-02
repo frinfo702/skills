@@ -72,6 +72,7 @@ screenshots).
   where it is the design being explored.
 - **Stable ids.** Give important items an `id` (JSON) or `data-fb` (HTML), so
   feedback keeps pointing at the same thing across rebuilds.
+- **No untrusted raw HTML.** `doc` and `canvas` insert their fragment as-is, scripts included. Escape any text taken from outside (web pages, papers, PR or issue comments) before putting it in a fragment.
 - **Check the render.** After building, look at the page or a screenshot of it
   for clipped labels and overlapping text, especially in hand-drawn SVG.
 
@@ -86,6 +87,6 @@ screenshots).
   `cd scripts/feedback-src && npm install && npm run build`.
 - To sync notes to an Agentation MCP server instead of copy and paste, add
   `<meta name="agentation-endpoint" content="http://localhost:4747">` to the
-  page and run `npx -y agentation-mcp server`.
+  page and run `npx -y agentation-mcp@1.3.2 server`.
 - When an app's look changes, rebuild its examples and retake the screenshots
   in `gallery/` (1440×900, light theme).

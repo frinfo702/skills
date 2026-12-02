@@ -40,7 +40,7 @@ window.Kit = (() => {
   /** Inline markdown-lite for short strings in JSON data: **bold**, `code`, [text](url). */
   function md(text) {
     const esc = String(text ?? "")
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     return esc
       .replace(/`([^`]+)`/g, "<code>$1</code>")
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
