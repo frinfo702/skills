@@ -1,0 +1,23 @@
+<div class="gf">
+  <form class="gf-form" novalidate>
+    <header class="gf-card gf-head">
+      <h1 class="gf-title"></h1>
+      <div class="gf-desc"></div>
+      <div class="gf-req">* Required</div>
+    </header>
+    <div class="gf-qs"></div>
+    <div class="gf-actions">
+      <button type="submit" class="gf-submit">Copy answers for the agent</button>
+      <button type="button" class="gf-clear">Clear form</button>
+    </div>
+    <div class="gf-out" hidden>
+      <div class="gf-out-head">Answers copied. Paste them to the agent. If the copy didn't work, copy from here:</div>
+      <textarea readonly id="gf-out-text"></textarea>
+    </div>
+  </form>
+</div>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+{{SCRIPT}}
+</script>
+{{FEEDBACK}}
