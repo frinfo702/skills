@@ -2,6 +2,17 @@
 
 A job is one worker prompt run by one agent entry. There is no queue program: you run jobs with whatever your harness already has for parallel and background work, and the harness keeps track of them. Prompts and logs are working material in `<work>/jobs/`; nothing about jobs is recorded beyond the session.
 
+## Two modes: research or experiment, never both
+
+Commands run unattended with pre-approved tools, so one worker must never both read the web and run code: a web page could plant instructions that the worker then runs. Every job runs in exactly one mode:
+
+- **experiment**: the job runs code (a `solve` that runs experiments, `implement`). It gets the shell but no web tools. It takes its literature from `<work>/pack/` and other files earlier jobs wrote, never from the web. Add to its prompt: "Do not fetch web pages or search the web, including through the shell (curl, browsers, Python). Use only the files named here."
+- **research**: every other job (`pack`, `check`, `propose`, `refine`, votes, rankings, reviews). It gets web search and fetch but no shell and no code execution, and it writes only in `<work>`.
+
+A `solve` with experiments allowed runs in experiment mode. When there are two attempts, the literature-angle attempt runs in research mode.
+
+A subagent in your own runtime runs under your session's own permission prompts, so the split matters most for the commands below. Still give a subagent only the tools of its mode when your harness allows it.
+
 ## Running a job
 
 1. Write the prompt to `<work>/jobs/<job>.prompt.md` with your file-writing tool, not a shell heredoc (long nested heredocs tend to hang the shell). `<job>` is a short slug of the job name, e.g. `solve-q007-r1-1`.
@@ -34,23 +45,38 @@ If a session ends while jobs run, their results are lost with `<work>`. Nothing 
 
 ## Commands per provider
 
-Fill `<model>` and `<thinking>` from the entry. When an entry has no value for a placeholder, drop that argument and the flag right before it. An entry's `cmd = "..."` replaces the template, with the same placeholders plus `<prompt_file>`.
+Fill `<model>` and `<thinking>` from the entry. When an entry has no value for a placeholder, drop that argument and the flag right before it. `<work>` is its absolute path. Use the command for the job's mode. An entry's `cmd = "..."` replaces the template, with the same placeholders plus `<prompt_file>`; it must keep the job's mode.
 
 ```bash
 P="$(cat <work>/jobs/<job>.prompt.md)"
 
 # claude-code   (keep "$P" right after -p: --allowedTools takes several values and would swallow it)
+# research: web, no shell, writes only in <work>
+claude -p "$P" --model <model> --effort <thinking> --permission-mode dontAsk \
+  --allowedTools "WebSearch,WebFetch,Read,Grep,Glob,mcp__cito,Edit(/<work>/**)" --disallowedTools "Bash"
+# experiment: python3, no web, no MCP
 claude -p "$P" --model <model> --effort <thinking> --permission-mode acceptEdits \
-  --allowedTools "WebSearch,WebFetch,Read,Grep,Glob,Write,Edit,Bash(python3:*)"
+  --allowedTools "Read,Grep,Glob,Write,Edit,Bash(python3:*)" --disallowedTools "WebSearch,WebFetch,mcp__*"
 
 # opencode      (thinking is a model variant: <model>#<thinking>; with no model, drop -m entirely)
-opencode run --auto -m <model>#<thinking> "$P"
+# --standalone is needed: the background service ignores OPENCODE_CONFIG_CONTENT.
+export OPENCODE_CONFIG_CONTENT='{"agent":{
+  "ar-research":{"mode":"primary","permission":{"*":"deny","read":"allow","glob":"allow","grep":"allow","list":"allow","edit":"allow","webfetch":"allow","websearch":"allow","todowrite":"allow"}},
+  "ar-experiment":{"mode":"primary","permission":{"*":"deny","read":"allow","glob":"allow","grep":"allow","list":"allow","edit":"allow","bash":"allow","todowrite":"allow"}}}}'
+opencode run --standalone --auto --agent ar-<mode> -m <model>#<thinking> "$P"
 
-# codex
+# codex         (shell commands run in a sandbox with no network in both modes)
+# research
 codex exec --skip-git-repo-check -s workspace-write -m <model> -c model_reasoning_effort=<thinking> "$P"
+# experiment: no web search, no ChatGPT apps (they include a web search)
+codex exec --skip-git-repo-check -s workspace-write -m <model> -c model_reasoning_effort=<thinking> \
+  -c web_search='"disabled"' --disable apps "$P"
 
-# pi
-pi -p --no-session --model <model> --thinking <thinking> "$P"
+# pi            (pi has no web tool of its own, so a research job on pi reads only files)
+# research
+pi -p --no-session --model <model> --thinking <thinking> --tools read,grep,find,ls,edit,write "$P"
+# experiment
+pi -p --no-session --model <model> --thinking <thinking> --no-mcp --tools read,grep,find,ls,bash,edit,write "$P"
 ```
 
 Each one runs as `<command> < /dev/null > <work>/jobs/<job>.log 2>&1` from the repo root.

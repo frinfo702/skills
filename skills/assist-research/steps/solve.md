@@ -2,7 +2,7 @@
 
 The core idea of the method: a question improves when someone tries to answer it (F9, F44). In empirical ML, trying to answer means diagnosing what must be true, checking what is already known, and getting the smallest piece of evidence that would change a decision. Answering is not the goal; learning what the attempt reveals is.
 
-One job per question per round, step `solve`. For two independent attempts per question, run two jobs with different `<k>`; give one the reasoning-and-literature angle and the other the experiment angle when experiments are allowed.
+One job per question per round, step `solve`. For two independent attempts per question, run two jobs with different `<k>`; give one the reasoning-and-literature angle and the other the experiment angle when experiments are allowed. A job that runs experiments uses experiment mode (`references/jobs.md`): it cannot search the web, so in its prompt replace "and your own search" with "only; do not search the web".
 
 ```text
 You are attempting to answer this ML research question. Your budget: <time budget>, and
