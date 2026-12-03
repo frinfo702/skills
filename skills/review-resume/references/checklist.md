@@ -44,6 +44,8 @@ Get a warm referral if you can. If you don't know anyone, apply online anyway. T
 - [ ] Bullets are short enough to take in at a glance.
 - [ ] Titles and dates are easy to find.
 
+For software engineering jobs and internships, also use [the software engineering guide](software-engineering.md), including its section templates and checks for education, projects, and bullet style.
+
 ## The ten-second test
 
 Hand the CV to someone for ten seconds, then take it away. Ask them:

@@ -50,7 +50,7 @@ Look for: buried wins, uniform formatting with no emphasis, dense paragraphs, bu
 
 1. **Get the target.** If the role is obvious from the CV, state it and proceed. If it isn't, ask one question before reviewing.
 2. **Do the ten-second test.** Read only the top third. What role does this person appear to want? What is the single strongest piece of evidence? If either answer is unclear, that is the first finding.
-3. **Check all four rules.** For each finding, quote the exact line and give a concrete rewrite. "Add more metrics" is not actionable; "this bullet needs a number for time saved" is.
+3. **Check all four rules.** For each finding, quote the exact line and give a concrete rewrite. "Add more metrics" is not actionable; "this bullet needs a number for time saved" is. For software engineering roles, also read `references/software-engineering.md` and check the section order, education, projects, and bullet style.
 4. **Do not invent facts.** You can restructure, tighten, and suggest what metric to add. You cannot know the candidate's revenue, latency, or team size. Mark unknowns as `[metric?]` and ask.
 5. **Prioritize.** Give the three to five changes that most improve the odds of an interview, not an exhaustive line edit. If the CV is strong, say so and keep the review short.
 
