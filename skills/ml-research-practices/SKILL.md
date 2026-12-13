@@ -5,8 +5,7 @@ description: >-
   better just by doing them: write the question and decision rule first, freeze a leak-free test
   set, look at the data, build a dumb baseline and a sanity-checked pipeline before the method,
   change one thing at a time under equal conditions, count only differences beyond rerun variance,
-  suspect bugs before stories, track every run, and report result first, details after. Distilled
-  from Google (Rules of ML, Deep Learning Tuning Playbook), Karpathy, Lones, and Kapoor & Narayanan.
+  suspect bugs before stories, track every run, and report result first, details after.
   Use when planning, implementing, running, interpreting or writing up an ML experiment, reviewing
   training or evaluation code, comparing a method with a baseline, or when results look too good or
   too noisy, even if the skill is not named. Trigger e.g. "実験の基本", "まず何をすべき？",
@@ -16,7 +15,7 @@ description: >-
 
 # ML Research Practices
 
-The floor, not the method. Each practice is cheap, applies to nearly every empirical ML project, and comes from published guidance (`references/sources.md`). None makes an idea good; skipping one can make a good idea look bad or a bad one look good.
+The floor, not the method. Each practice is cheap and applies to nearly every empirical ML project. None makes an idea good; skipping one can make a good idea look bad or a bad one look good.
 
 - **Doing the work:** apply the practices for the current stage without being asked. If the project already breaks one, say so in one line and go on; do not rewrite the user's setup unasked.
 - **Reviewing** a plan, code or results: report only the practices that fail, each with evidence (file:line or the number) and a fix.
@@ -33,7 +32,7 @@ Write in the user's language. Do not mention practice numbers or this skill unle
 
 ## Pipeline before method
 
-5. **Dumb baselines and an end-to-end skeleton first.** Majority class, a linear model, an input-zeroed model. A dumb model that does too well means a leak. Ground prior work in papers you retrieved and read, never in memory (search with cito if available: `references/sources.md`).
+5. **Dumb baselines and an end-to-end skeleton first.** Majority class, a linear model, an input-zeroed model. A dumb model that does too well means a leak. Ground prior work in papers you retrieved and read, never in memory (search with cito if available).
 6. **Sanity-check the pipeline.** Loss at init matches theory (e.g. `ln(C)` for C-class cross-entropy); the model overfits one batch; the usual silent bugs are ruled out (`references/silent-bugs.md`).
 
 ## Comparing

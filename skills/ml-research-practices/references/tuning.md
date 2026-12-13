@@ -1,6 +1,6 @@
 # Tuning
 
-Only when hyperparameters are being tuned. From the Google Deep Learning Tuning Playbook unless noted.
+Only when hyperparameters are being tuned.
 
 - **Start simple.** A well-established architecture, the most common optimizer for the problem type, a constant learning rate, a small model, a run that finishes fast. Reproduce a close paper first if one exists.
 - **Name each hyperparameter's role per experiment:** scientific (under study), nuisance (re-tuned for every arm with the same budget; usually learning rate and regularization strength), or fixed. Never fix one that interacts strongly with the scientific one.
