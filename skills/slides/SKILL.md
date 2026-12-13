@@ -1,10 +1,10 @@
 ---
-name: make-research-slides
+name: slides
 description: >-
-  Plan, build and review slide decks for research and development talks: lab seminars, conference talks, paper reading sessions, progress reports, and design or PR walkthroughs. Covers the storyline, a noun-phrase title and a one-line lead per slide, how to write slide text, the evidence on each slide, where numbers and explanations go, text sizes, and assembling the deck in Typst. Use together with the figures skill (what each figure shows) and the typst skill (drawing it). Trigger even when the skill is not named, e.g. "スライド作って", "発表資料", "ゼミ発表", "輪読の資料", "進捗報告のスライド", "学会発表", "このスライドどう？", "/make-research-slides".
+  Plan, build and review slide decks for research and development talks: lab seminars, conference talks, paper reading sessions, progress reports, and design or PR walkthroughs. Covers the storyline, a noun-phrase title and a one-line lead per slide, how to write slide text, the evidence on each slide, where numbers and explanations go, text sizes, and assembling the deck in Typst. Use together with the figures skill (what each figure shows) and the typst skill (drawing it). Trigger even when the skill is not named, e.g. "スライド作って", "発表資料", "ゼミ発表", "輪読の資料", "進捗報告のスライド", "学会発表", "このスライドどう？", "/slides".
 ---
 
-# make-research-slides
+# slides
 
 A talk moves one idea from the speaker to the audience. Each slide names its topic in the title, says in the sentence right under it what the figure is, and shows the evidence; the speaker supplies the rest. Templates are in `references/templates.md`.
 

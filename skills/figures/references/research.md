@@ -30,7 +30,7 @@ Papers and research talks. Applies on top of the rules in `SKILL.md`.
 
 ## Research talks
 
-Follow *Figures for slides* in `SKILL.md`; the deck is `make-research-slides`.
+Follow *Figures for slides* in `SKILL.md`; the deck is the `slides` skill.
 
 ## Checklist
 
