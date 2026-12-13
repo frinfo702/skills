@@ -6,7 +6,7 @@ description: >-
 
 # typst
 
-How to write Typst that compiles, looks right and stays maintainable, and which packages to reach for. For figures, what the figure should say and how it should look comes from the `figures` skill; read it first when it is available. Two of its rules shape every drawing: all text in the image is English, and the image holds no title, caption, explanatory note or highlighted number, only names, axis labels, legends and data. Slides around the figures are `make-research-slides`. Templates are in `references/templates.md`.
+How to write Typst that compiles, looks right and stays maintainable, and which packages to reach for. For figures, what the figure should say and how it should look comes from the `figures` skill; read it first when it is available. Two of its rules shape every drawing: all text in the image is English, and the image holds no title, caption, explanatory note or highlighted number, only names, axis labels, legends and data. Slides around the figures are the `slides` skill. Templates are in `references/templates.md`.
 
 ## Language
 
@@ -46,7 +46,7 @@ Built-ins first: Typst's own `table`, `grid`, `figure`, `bibliography`, `outline
 | Code listings with line numbers and highlights | codly (+ codly-languages) | Plain `raw` is fine for short snippets |
 | Pseudocode | lovelace | |
 | Glossary / acronyms | glossarium | |
-| Slide decks | plain pages (make-research-slides template) | touying only when the deck needs overlays or a theme system |
+| Slide decks | plain pages (slides template) | touying only when the deck needs overlays or a theme system |
 
 ### Field notations
 
@@ -100,7 +100,7 @@ Export: `typst compile doc.typ doc.pdf` (fonts embedded), `--format svg` for the
 1. **One file per figure** (`fig-<name>.typ`), importing a shared `theme.typ` (palette, fonts, page setup). Change the look there, never per figure.
 2. **Page = final slot.** The figure's page size is exactly the size it will occupy: `\linewidth` of the paper, the slide's figure slot below the title and lead line (12.33 × 4.9 in), or the web page's content column (in CSS px, 1 px = 0.75 pt). Then it is placed at 100% and font sizes are what they say.
 3. **Compile and look** as above.
-4. **Export:** LaTeX: PDF, `\includegraphics[width=\linewidth]{fig-x.pdf}`. Typst decks: `image("fig-x.pdf")` (make-research-slides). Web: SVG, plus PNG at `--ppi 192` (2×) for raster. PowerPoint/Keynote: SVG or PNG at 200+ ppi.
+4. **Export:** LaTeX: PDF, `\includegraphics[width=\linewidth]{fig-x.pdf}`. Typst decks: `image("fig-x.pdf")` (slides skill). Web: SVG, plus PNG at `--ppi 192` (2×) for raster. PowerPoint/Keynote: SVG or PNG at 200+ ppi.
 5. Keep the numbers in the figure source traceable: a comment naming where each number came from (paper table, PR description, run id), or read them with `csv()`/`json()` from the logged results.
 
 Grids of cells (pipeline diagrams, schedules, small heatmaps) need no package: the built-in `grid` with filled `box`es is enough.

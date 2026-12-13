@@ -1,7 +1,7 @@
 ---
 name: figures
 description: >-
-  Design, make and review figures for any scene: research papers and talks (result plots, ablations, method overviews, Figure 1, result tables), technical docs (architecture, sequence, state and data-flow diagrams for design docs, READMEs, PRs and issues), benchmarks and performance results (latency, throughput, speedups, regressions), and web pages, blog posts and explainers. Use when plotting data or drawing a diagram for a paper, a talk, a doc or a post, choosing a chart type, colors or sizes, exporting for LaTeX, slides or the web, or reviewing an existing figure. Trigger even when the skill is not named, e.g. "図作って", "論文の図", "このプロット綺麗にして", "このグラフどう？", "Figure 1 作りたい", "手法の概要図", "スライド用の図", "camera-ready の図", "アーキテクチャ図", "設計ドキュメントの図", "READMEに図を入れたい", "シーケンス図", "ベンチマーク結果をグラフに", "レイテンシのグラフ", "ブログの図", "/figures". Drawing itself is done with the typst skill; the deck around the figures with make-research-slides.
+  Design, make and review figures for any scene: research papers and talks (result plots, ablations, method overviews, Figure 1, result tables), technical docs (architecture, sequence, state and data-flow diagrams for design docs, READMEs, PRs and issues), benchmarks and performance results (latency, throughput, speedups, regressions), and web pages, blog posts and explainers. Use when plotting data or drawing a diagram for a paper, a talk, a doc or a post, choosing a chart type, colors or sizes, exporting for LaTeX, slides or the web, or reviewing an existing figure. Trigger even when the skill is not named, e.g. "図作って", "論文の図", "このプロット綺麗にして", "このグラフどう？", "Figure 1 作りたい", "手法の概要図", "スライド用の図", "camera-ready の図", "アーキテクチャ図", "設計ドキュメントの図", "READMEに図を入れたい", "シーケンス図", "ベンチマーク結果をグラフに", "レイテンシのグラフ", "ブログの図", "/figures". Drawing itself is done with the typst skill; the deck around the figures with the slides skill.
 ---
 
 # figures
@@ -66,9 +66,9 @@ Bars encode length, so their axis must start at zero (proportional ink, Wilke ch
 
 ## Figures for slides
 
-The deck itself (structure, titles and lead lines, one idea per slide) is the `make-research-slides` skill, for research and technical talks alike. For the figure on a slide:
+The deck itself (structure, titles and lead lines, one idea per slide) is the `slides` skill, for research and technical talks alike. For the figure on a slide:
 
-- **Size it to the slot** under the title and lead line (12.33 × 4.9 in on a 13.33 × 7.5 in slide, see make-research-slides) so it is placed at 100%.
+- **Size it to the slot** under the title and lead line (12.33 × 4.9 in on a 13.33 × 7.5 in slide, see the slides skill) so it is placed at 100%.
 - **Readable from the back.** Nothing below 18 pt at displayed size, including tick labels; lines 2–3 pt. Peyton Jones's test: readable when printed and laid on the floor.
 - **Re-render, don't paste.** Fewer series, bigger fonts, highlight the one series that matters and gray the rest. For a build-up, export one image per step.
 - **Tables.** Never paste a full table from a paper or doc. Show the few rows that make the claim, with the key cell highlighted.
