@@ -1,19 +1,6 @@
 # Review checklist
 
-What to check when reviewing ML research: code, an experiment PR, a paper or a report. Go through the sections that apply. Report only the items that fail, most serious first, each with where it is (file:line, section, table or figure), why it changes the results or the claim, and the fix.
-
-## Paper or report
-
-- **Claim.** The main claim fits in one sentence, and each result claim points to a specific table or figure.
-- **Lead.** The abstract and first figure say what was found and what it enables before the details.
-- **Baselines.** Strong, recent, and tuned with the same budget as the method on the same data and evaluation; numbers copied from other papers are marked as such.
-- **Ablations.** Each changes one component, so each component's contribution can be read off.
-- **Test set.** Hyperparameters and checkpoints were chosen on validation; the test set was not used for any choice. Pretraining data was checked for test contamination where it matters.
-- **Variance.** Results report several seeds with intervals and n; the claimed differences exceed that spread; many comparisons are corrected for.
-- **Metrics.** Each is defined precisely (formula, macro or micro, direction) and measures what the claim is about.
-- **Scope.** Claims stay within the data, scale and settings tested; per-slice results or failure cases are shown where an average could hide them.
-- **Facts vs interpretation.** Results sections report; explanations are in the discussion and tied to numbers.
-- **Reproducibility.** Data and splits, model and training setup, compute, and code are given in enough detail to rerun.
+What to check when reviewing ML research code or an experiment PR. Go through the sections that apply. Report only the items that fail, most serious first, each with where it is (file:line, or the line of the description), why it changes the results, and the fix.
 
 ## Experiment PR
 
