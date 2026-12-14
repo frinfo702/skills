@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skills — frinfo702</title>
+<meta name="description" content="Agent skills for engineering, research and writing,.">
+<link rel="stylesheet" href="assets/demo.css">
+<style>
+  :root {
+    --bg: #fbfbfa;
+    --surface: #ffffff;
+    --text: #111110;
+    --muted: #87867f;
+    --faint: #b9b8b1;
+    --line: #ededea;
+    --hover: #f3f3f1;
+    --ring: rgba(17, 17, 16, 0.08);
+    --pill-edge: rgba(0, 0, 0, 0.18);
+    --shadow: 0 1px 1px rgba(0,0,0,.03), 0 2px 6px rgba(0,0,0,.04), 0 12px 32px -12px rgba(0,0,0,.08);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --eng: #3b82f6;
+    --research: #10b981;
+    --visual: #f59e0b;
+    --writing: #ec4899;
+    --persona: #8b5cf6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f0f0e;
+      --surface: #171716;
+      --text: #ededeb;
+      --muted: #8d8c86;
+      --faint: #55544f;
+      --line: #232321;
+      --hover: #1c1c1b;
+      --ring: rgba(255, 255, 255, 0.08);
+      --pill-edge: rgba(255, 255, 255, 0.14);
+      --shadow: 0 0 0 1px rgba(255,255,255,.04), 0 12px 32px -12px rgba(0,0,0,.6);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.55 "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+    font-feature-settings: "cv11", "ss01";
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--text); color: var(--bg); }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  code, kbd, .mono { font-family: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace; font-size: 13px; letter-spacing: 0; }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 8px; }
+
+  main { max-width: 600px; margin: 0 auto; padding: 96px 24px 120px; }
+  section { margin-top: 72px; }
+  h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -0.015em; }
+  h1 { font-size: 15px; }
+  .label { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+
+  /* ---------- header ---------- */
+  .mark {
+    width: 40px; height: 40px; border-radius: 12px; margin-bottom: 28px;
+    background: var(--text); color: var(--bg);
+    display: grid; place-items: center;
+    box-shadow: var(--shadow);
+  }
+  .intro p { margin-top: 4px; color: var(--muted); max-width: 440px; }
+  .install {
+    margin-top: 28px;
+    display: flex; align-items: center; gap: 12px;
+    height: 44px; padding: 0 6px 0 16px;
+    background: var(--surface); border-radius: 14px;
+    box-shadow: var(--shadow);
+    max-width: 100%;
+  }
+  .install code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .install code::-webkit-scrollbar { display: none; }
+  .install code .p { color: var(--faint); user-select: none; }
+
+  .copy {
+    position: relative; flex-shrink: 0;
+    width: 32px; height: 32px; border-radius: 10px;
+    display: grid; place-items: center; color: var(--muted);
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+  .copy svg { grid-area: 1 / 1; transition: opacity 200ms ease, filter 200ms ease, transform 200ms var(--ease-out); }
+  .copy .i-check { opacity: 0; filter: blur(2px); transform: scale(0.8); }
+  .copy.done { color: var(--text); }
+  .copy.done .i-copy { opacity: 0; filter: blur(2px); transform: scale(0.8); }
+  .copy.done .i-check { opacity: 1; filter: blur(0); transform: scale(1); }
+
+  /* ---------- hero demo: source in demo/, rebuild with `npm run build` there ---------- */
+  /* Space reserved at the stage's aspect, so nothing moves when the bundle loads */
+  #demo { margin-top: 40px; aspect-ratio: 552 / 352; }
+  @media (max-width: 567px) { #demo { aspect-ratio: 358 / 340; } }
+
+
+  /* ---------- toolbar ---------- */
+  .toolbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+  .seg {
+    position: relative; display: flex; gap: 2px;
+    padding: 3px; border-radius: 12px; background: var(--hover);
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .seg::-webkit-scrollbar { display: none; }
+  .seg button {
+    position: relative; z-index: 1; flex-shrink: 0;
+    height: 30px; padding: 0 12px; border-radius: 9px;
+    font-size: 13px; color: var(--muted);
+    transition: color 160ms ease;
+  }
+  .seg button[aria-pressed="true"] { color: var(--text); }
+  /* Full-width layer clipped to the active tab: clip-path animates, width never does.
+     The drop-shadow sits on the wrapper so it follows the clipped shape. */
+  .seg .pill-wrap {
+    position: absolute; top: 3px; left: 0; height: 30px; pointer-events: none;
+    filter: drop-shadow(0 0 0.5px var(--pill-edge)) drop-shadow(0 1px 1px rgba(0,0,0,.06));
+  }
+  .seg .pill {
+    display: block; width: 100%; height: 100%; background: var(--surface);
+    transition: clip-path 280ms var(--ease-out);
+  }
+  .seg.no-anim .pill { transition: none; }
+
+  .search {
+    display: flex; align-items: center; gap: 8px;
+    height: 38px; padding: 0 12px; border-radius: 12px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--faint);
+    transition: box-shadow 160ms ease;
+  }
+  .search:focus-within { box-shadow: inset 0 0 0 1px var(--faint); }
+  .search input {
+    flex: 1; min-width: 0; border: 0; outline: 0; background: none;
+    font: inherit; font-size: 16px; color: var(--text);
+  }
+  @media (min-width: 640px) { .search input { font-size: 14px; } }
+  .search input::placeholder { color: var(--faint); }
+  .search kbd { font-size: 11px; color: var(--muted); padding: 1px 6px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--line); }
+
+  /* ---------- list ---------- */
+  .list { list-style: none; margin: 0 -12px; padding: 0; }
+  .item { border-radius: 14px; transition: background-color 200ms ease, box-shadow 200ms ease; }
+  .item.open { background: var(--surface); box-shadow: var(--shadow); }
+  .row {
+    width: 100%; text-align: left;
+    display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 14px;
+    padding: 12px; border-radius: 14px;
+    transition: background-color 160ms ease;
+  }
+  @media (hover: hover) { .item:not(.open) .row:hover { background: var(--hover); } }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); justify-self: center; }
+  .row-text { min-width: 0; display: flex; align-items: baseline; gap: 10px; }
+  .name { font-weight: 500; white-space: nowrap; }
+  .summary { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .chev { color: var(--faint); transition: transform 260ms var(--ease-out), color 160ms ease; }
+  .item.open .chev { transform: rotate(90deg); color: var(--text); }
+  @media (max-width: 520px) { .summary { display: none; } }
+
+  .panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 260ms var(--ease-out); }
+  .item.open .panel { grid-template-rows: 1fr; }
+  .panel-inner { overflow: hidden; min-height: 0; }
+  .panel-body {
+    padding: 0 16px 18px 36px;
+    opacity: 0; transform: translateY(-4px); filter: blur(2px);
+    transition: opacity 180ms ease, transform 260ms var(--ease-out), filter 180ms ease;
+  }
+  .item.open .panel-body { opacity: 1; transform: none; filter: none; transition-delay: 40ms; }
+  .panel-body > p { max-width: 460px; }
+  .sub { font-size: 12px; color: var(--muted); margin: 18px 0 8px; }
+
+  .prompts { display: flex; flex-direction: column; gap: 6px; }
+  .prompt {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; text-align: left;
+    padding: 9px 10px 9px 12px; border-radius: 10px;
+    background: var(--hover);
+    transition: background-color 160ms ease;
+  }
+  .prompt .t { min-width: 0; overflow-wrap: anywhere; }
+  .prompt .t::before { content: "“"; color: var(--faint); }
+  .prompt .t::after { content: "”"; color: var(--faint); }
+  .prompt .slash::before, .prompt .slash::after { content: none; }
+  .prompt .copy { width: 24px; height: 24px; border-radius: 7px; }
+  @media (hover: hover) { .prompt:hover .copy { color: var(--text); } }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    height: 28px; padding: 0 10px; border-radius: 99px;
+    font-size: 13px; box-shadow: inset 0 0 0 1px var(--line);
+    transition: box-shadow 160ms ease;
+  }
+  .chip .dot { width: 6px; height: 6px; }
+  @media (hover: hover) { .chip:hover { box-shadow: inset 0 0 0 1px var(--faint); } }
+
+  .empty { padding: 28px 12px; color: var(--muted); }
+
+  /* ---------- flows ---------- */
+  .flows { display: grid; gap: 10px; }
+  .flow { padding: 16px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+  .flow h3 { font-size: 15px; }
+  .flow > p { color: var(--muted); margin-top: 2px; }
+  .path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; }
+  .arrow { color: var(--faint); font-size: 13px; }
+
+  footer { margin-top: 96px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; }
+  footer a { text-decoration: none; transition: color 160ms ease; }
+  @media (hover: hover) { footer a:hover { color: var(--text); } }
+
+  /* ---------- entrance (first load only) ---------- */
+  .rise { animation: rise 400ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-property: opacity, background-color, color, box-shadow !important; }
+    .panel { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <div class="mark rise" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>
+    </div>
+    <h1 class="rise" style="--d:40ms">Skills</h1>
+    <p class="rise" style="--d:90ms"><span id="count">Eighteen</span> agent skills for engineering, research and writing. Install once, then ask in plain words. The agent picks the right one.</p>
+    <div class="install rise" style="--d:150ms">
+      <code><span class="p">$ </span>npx skills@latest add frinfo702/skills</code>
+      <button class="copy" data-copy="npx skills@latest add frinfo702/skills" aria-label="Copy install command">
+        <svg class="i-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2"/></svg>
+        <svg class="i-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </button>
+    </div>
+    <div id="demo" class="rise" style="--d:210ms" role="img" aria-label="An agent terminal: asked “ready to push?”, it uses audit-push and finds one issue; asked “is this comparison fair?”, it uses ml-research-practices."></div>
+  </header>
+
+  <section aria-labelledby="skills-h">
+    <h2 class="label" id="skills-h">Skills</h2>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Filter by group" id="seg">
+        <span class="pill-wrap" aria-hidden="true"><span class="pill"></span></span>
+      </div>
+      <label class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search skills or prompts" autocomplete="off" spellcheck="false" aria-label="Search skills">
+        <kbd>/</kbd>
+      </label>
+    </div>
+    <ul class="list" id="list"></ul>
+    <p class="empty" id="empty" hidden>Nothing matches. Try another word.</p>
+  </section>
+
+  <section aria-labelledby="flows-h">
+    <h2 class="label" id="flows-h">How they fit together</h2>
+    <div class="flows" id="flows"></div>
+  </section>
+
+  <footer>
+    <a href="https://github.com/frinfo702/skills">GitHub ↗</a>
+  </footer>
+</main>
+
+<template id="copy-icons">
+  <svg class="i-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2"/></svg>
+  <svg class="i-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+</template>
+
+<script>
+const GROUPS = {
+  eng:      { label: "Engineering",      color: "var(--eng)" },
+  research: { label: "Research",         color: "var(--research)" },
+  visual:   { label: "Figures & slides", color: "var(--visual)" },
+  writing:  { label: "Writing",          color: "var(--writing)" },
+  persona:  { label: "Personas",         color: "var(--persona)" },
+};
+
+// Summaries are paraphrased from each skills/<name>/SKILL.md.
+const SKILLS = [
+  { name: "review-diff", group: "eng",
+    summary: "Quick check after every task",
+    body: "A fast surface review of the change one task just made: missing tests, names, error handling, null vs. empty, leftovers. It reports and never fixes.",
+    prompts: ["check what you just did", "/review-diff"], pairs: ["audit-push", "rule-of-one"] },
+  { name: "audit-push", group: "eng",
+    summary: "Deep review before git push",
+    body: "Works out how the change behaves, traces the logic, checks the real specs of the APIs it touches, audits security and feature gates, then ends with a push or fix-first verdict.",
+    prompts: ["ready to push?", "audit this before I push"], pairs: ["review-diff", "eng-practices"] },
+  { name: "rule-of-one", group: "eng",
+    summary: "One request, one change",
+    body: "Do exactly what was asked. A side issue spotted along the way gets one line and a ticket, not a “while I’m at it” edit.",
+    prompts: ["fix the login redirect, and only that", "/rule-of-one"], pairs: ["make-clear-linear-task", "review-diff"] },
+  { name: "eng-practices", group: "eng",
+    summary: "Google’s code review guide",
+    body: "Both sides of a review: what to look for, how to word comments, writing PR and commit descriptions, splitting changes that are too big, and handling pushback.",
+    prompts: ["review this PR", "write the PR description", "is this PR too big?"], pairs: ["audit-push"] },
+  { name: "make-clear-linear-task", group: "eng",
+    summary: "Issues readable in ten seconds",
+    body: "Writes Linear issues with the short, fixed-field templates uv, Ghostty and vLLM use. Problem before solution, and agent detail tucked into a collapsed section.",
+    prompts: ["file a ticket for this bug", "this issue reads AI-written, clean it up"], pairs: ["rule-of-one"] },
+  { name: "teachme", group: "eng",
+    summary: "A mentor for when you’re stuck",
+    body: "Reads your other Rex panes in the same tab, with credentials masked, and helps like a pair programmer sitting next to you.",
+    prompts: ["I’m stuck", "help me"], pairs: ["disassemble-problem"] },
+  { name: "invoke-bot", group: "eng",
+    summary: "Delegate a whole job",
+    body: "Hands concrete work to subagents, checks what comes back, and returns the finished deliverables with a short summary. Consequential actions wait for your review.",
+    prompts: ["take this task end to end", "/invoke-bot"], pairs: ["audit-push"] },
+
+  { name: "ml-research-practices", group: "research",
+    summary: "The floor for empirical ML",
+    body: "Decision rule first, a frozen leak-free test set, a baseline before the method, one change at a time, and only differences beyond rerun variance count.",
+    prompts: ["is this experiment setup sound?", "is this comparison fair?", "review my experiment PR"], pairs: ["hyperparameter-tuning", "figures"] },
+  { name: "hyperparameter-tuning", group: "research",
+    summary: "Tune systematically",
+    body: "A simple baseline, narrow rounds with one goal each, quasi-random search, boundary and curve checks, and adopting a change only when it beats retrain variance.",
+    prompts: ["my loss is diverging", "design a sweep for this config", "is this improvement real?"], pairs: ["ml-research-practices"] },
+  { name: "disassemble-problem", group: "research",
+    summary: "Understand it, don’t just solve it",
+    body: "After Terence Tao: take a hard problem apart, work on paper, put it back together. The AI is a tool beside the whiteboard, and you hold the pen.",
+    prompts: ["help me think through this proof", "don’t just give me the answer"], pairs: ["teachme"] },
+
+  { name: "figures", group: "visual",
+    summary: "One claim per figure",
+    body: "Rules for papers, design docs, benchmarks and blog posts. No title, caption or claim inside the image. All figure text in English. Drawn with Typst.",
+    prompts: ["help me make Figure 1", "make this latency plot clearer"], pairs: ["typst", "slides"] },
+  { name: "typst", group: "visual",
+    summary: "Typst that compiles",
+    body: "Modes, set and show rules, context, and which package fits each job (fletcher, cetz, cetz-plot), plus exporting to PDF, SVG or PNG.",
+    prompts: ["draw an architecture diagram in Typst", "fix this Typst error"], pairs: ["figures", "papervizagent"] },
+  { name: "slides", group: "visual",
+    summary: "Decks for research talks",
+    body: "Seminars, conference talks and progress reports. A noun-phrase title and a one-line lead per slide, the evidence on screen, assembled in Typst.",
+    prompts: ["make slides for my lab seminar", "how does this slide read?"], pairs: ["figures", "typst"] },
+  { name: "papervizagent", group: "visual",
+    summary: "Method diagrams as vectors",
+    body: "The PaperVizAgent pipeline with Typst in place of raster images: planner, stylist, vector visualizer, then a critique-and-patch loop.",
+    prompts: ["turn this method section into a figure", "polish this sketch into a camera-ready figure"], pairs: ["typst", "figures"] },
+
+  { name: "mitigate-prose-density", group: "writing",
+    summary: "Japanese prose that reads easily",
+    body: "A short abstract up front, each paragraph’s point in its first sentence, sparing noun headings, and no label-prefixed sentences.",
+    prompts: ["write up this report", "make this easier to read"], pairs: ["review-resume"] },
+  { name: "review-resume", group: "writing",
+    summary: "A CV that earns the interview",
+    body: "Reviews a resume the way a selective hiring manager skims it: concise, relevant to the role, impact over action, and easy to read in seconds.",
+    prompts: ["thoughts on my resume?", "rewrite these bullets"], pairs: ["mitigate-prose-density"] },
+
+  { name: "invoke-ghost", group: "persona",
+    summary: "Work like Mitchell Hashimoto",
+    body: "For backend and systems work. Understand it end to end, build library first, benchmark the hot path, assert invariants, and add a regression test for every bug.",
+    prompts: ["ghost mode", "design the storage layer"], pairs: ["invoke-monk"] },
+  { name: "invoke-monk", group: "persona",
+    summary: "Work like Alasdair Monk",
+    body: "For frontend and design work. Design in the medium, sweat feel and motion, remove before adding, and ship small sharp tools fast.",
+    prompts: ["monk mode", "polish this settings screen"], pairs: ["invoke-ghost"] },
+];
+
+const FLOWS = [
+  { title: "Ship a change", text: "Stay on the one task, check it when it’s done, audit before it leaves your machine.",
+    path: ["rule-of-one", "review-diff", "audit-push", "eng-practices"] },
+  { title: "Run an experiment", text: "Set up a fair comparison, tune it honestly, then show the result.",
+    path: ["ml-research-practices", "hyperparameter-tuning", "figures", "slides"] },
+  { title: "Draw a figure", text: "Decide what it should say, then draw it. Method diagrams can take the automated route.",
+    path: ["figures", "typst", "papervizagent"] },
+];
+
+const byName = Object.fromEntries(SKILLS.map(s => [s.name, s]));
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const copyIcons = $("#copy-icons").innerHTML;
+const words = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty"];
+$("#count").textContent = words[SKILLS.length] || SKILLS.length;
+
+const chip = name => `<button class="chip" data-go="${name}"><span class="dot" style="--c:${GROUPS[byName[name].group].color}"></span>${name}</button>`;
+
+// ---------- list ----------
+$("#list").innerHTML = SKILLS.map(s => `
+  <li class="item" id="${s.name}" data-group="${s.group}">
+    <button class="row" aria-expanded="false" aria-controls="p-${s.name}">
+      <span class="dot" style="--c:${GROUPS[s.group].color}" aria-hidden="true"></span>
+      <span class="row-text"><span class="name">${s.name}</span><span class="summary">${esc(s.summary)}</span></span>
+      <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <div class="panel" id="p-${s.name}" role="region" aria-label="${s.name}" inert>
+      <div class="panel-inner"><div class="panel-body">
+        <p>${esc(s.body)}</p>
+        <p class="sub">Try saying</p>
+        <div class="prompts">${s.prompts.map(p => `
+          <button class="prompt" data-copy="${esc(p)}" aria-label="Copy prompt: ${esc(p)}">
+            <span class="t${p.startsWith("/") ? " slash mono" : ""}">${esc(p)}</span>
+            <span class="copy" aria-hidden="true">${copyIcons}</span>
+          </button>`).join("")}
+        </div>
+        <p class="sub">Pairs with</p>
+        <div class="chips">${s.pairs.map(chip).join("")}</div>
+      </div></div>
+    </div>
+  </li>`).join("");
+
+function setOpen(item, open) {
+  item.classList.toggle("open", open);
+  $(".row", item).setAttribute("aria-expanded", open);
+  $(".panel", item).inert = !open;
+}
+
+$("#list").addEventListener("click", e => {
+  const row = e.target.closest(".row");
+  if (!row) return;
+  const item = row.parentElement;
+  const open = !item.classList.contains("open");
+  setOpen(item, open);
+  history.replaceState(null, "", open ? "#" + item.id : location.pathname + location.search);
+});
+
+// ---------- filter ----------
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const seg = $("#seg"), pill = $(".pill", seg), pillWrap = $(".pill-wrap", seg), q = $("#q");
+let group = "all";
+seg.insertAdjacentHTML("beforeend",
+  [["all", "All"], ...Object.entries(GROUPS).map(([k, g]) => [k, g.label])]
+    .map(([k, l]) => `<button data-group="${k}" aria-pressed="${k === "all"}">${l}</button>`).join(""));
+
+function movePill() {
+  const b = $(`button[data-group="${group}"]`, seg);
+  const last = seg.lastElementChild;
+  const w = last.offsetLeft + last.offsetWidth + 3;
+  pillWrap.style.width = w + "px";
+  pill.style.clipPath = `inset(0 ${w - b.offsetLeft - b.offsetWidth}px 0 ${b.offsetLeft}px round 9px)`;
+}
+
+function applyFilter() {
+  const term = q.value.trim().toLowerCase();
+  let shown = 0;
+  for (const s of SKILLS) {
+    const hay = [s.name, s.summary, s.body, ...s.prompts].join(" ").toLowerCase();
+    const ok = (group === "all" || s.group === group) && (!term || hay.includes(term));
+    document.getElementById(s.name).hidden = !ok;
+    shown += ok;
+  }
+  $("#empty").hidden = shown > 0;
+}
+
+seg.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  group = b.dataset.group;
+  seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  movePill();
+  b.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduceMotion() ? "auto" : "smooth" });
+  applyFilter();
+});
+q.addEventListener("input", applyFilter);
+
+seg.classList.add("no-anim");
+movePill();
+requestAnimationFrame(() => requestAnimationFrame(() => seg.classList.remove("no-anim")));
+addEventListener("resize", movePill);
+document.fonts?.ready.then(movePill);
+
+addEventListener("keydown", e => {
+  if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
+  if (e.key === "Escape" && document.activeElement === q) { q.value = ""; applyFilter(); q.blur(); }
+});
+
+// ---------- flows ----------
+$("#flows").innerHTML = FLOWS.map(f => `
+  <div class="flow">
+    <h3>${f.title}</h3>
+    <p>${esc(f.text)}</p>
+    <div class="path">${f.path.map(chip).join('<span class="arrow" aria-hidden="true">→</span>')}</div>
+  </div>`).join("");
+
+// ---------- jump to a skill ----------
+function go(name, smooth = true) {
+  const item = document.getElementById(name);
+  if (!item || !byName[name]) return;
+  if (item.hidden) {
+    group = "all"; q.value = "";
+    seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.group === "all"));
+    movePill(); applyFilter();
+  }
+  setOpen(item, true);
+  history.replaceState(null, "", "#" + name);
+  item.scrollIntoView({ behavior: smooth && !reduceMotion() ? "smooth" : "auto", block: "start" });
+  $(".row", item).focus({ preventScroll: true });
+}
+
+// ---------- copy ----------
+document.addEventListener("click", async e => {
+  const g = e.target.closest("[data-go]");
+  if (g) return go(g.dataset.go);
+  const c = e.target.closest("[data-copy]");
+  if (!c) return;
+  try { await navigator.clipboard.writeText(c.dataset.copy); } catch { return; }
+  const icon = c.classList.contains("copy") ? c : $(".copy", c);
+  icon.classList.add("done");
+  clearTimeout(icon._t);
+  icon._t = setTimeout(() => icon.classList.remove("done"), 1400);
+});
+
+if (location.hash) go(decodeURIComponent(location.hash.slice(1)), false);
+</script>
+<script type="module" src="assets/demo.js"></script>
+</body>
+</html>

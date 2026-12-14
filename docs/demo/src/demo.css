@@ -1,0 +1,166 @@
+/* Pinned, bottom bleed (the ai-chat gold): the terminal sits one gutter in
+   from the top and sides of a quiet well, its input ends above the stage's
+   foot, and the window runs on past it. */
+.sd {
+  & .ss-stage {
+    --gutter: 28px;
+    overflow: hidden;
+    border-radius: 16px;
+    /* The page's own quiet fill, so the well matches its cards in both themes */
+    background: var(--hover, #f3f3f1);
+  }
+
+  & .sd-win {
+    position: absolute;
+    top: var(--gutter);
+    left: var(--gutter);
+    width: calc(100% - 2 * var(--gutter));
+    height: 352px;
+  }
+
+  & .sd-body {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    height: 100%;
+    /* The input's foot sits a gutter above the stage edge */
+    padding: 4px 16px 56px;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  /* Anchored to the input, the way chat and agent UIs are: older lines leave
+     upward, and each new turn carries the thread with it */
+  & .sd-thread {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 0;
+    /* Side room inside the clip, so the spinner's rotating box is never cut,
+       with the content where it was */
+    margin-inline: -4px;
+    padding: 0 4px 12px;
+    overflow: hidden;
+    /* Lines leaving upward fade out before the edge, never cut by it */
+    mask-image: linear-gradient(to bottom, transparent, #000 24px);
+  }
+
+  /* The space between turns lives inside each turn, so a closed Collapse
+     takes none */
+  & .sd-turn {
+    display: grid;
+    gap: 2px;
+    padding-top: 12px;
+  }
+
+  /* One column for the prompt mark, the spinner and the skill's dot, so every
+     line's words start on the same edge */
+  & .ss-term__sigil {
+    display: inline-block;
+    width: 1.6em;
+    margin: 0;
+  }
+
+  & .ss-term__line,
+  & .sd-out {
+    white-space: normal;
+  }
+
+  & .sd-out {
+    padding-left: 1.6em;
+  }
+
+  & .sd-past .ss-term__line,
+  & .sd-past .sd-out {
+    display: flex;
+    align-items: center;
+    height: 1.6em;
+  }
+
+  & .sd-bar {
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  & .sd-bar--cmd {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  & .sd-skill {
+    position: relative;
+  }
+
+  & .sd-mark {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1em;
+    height: 1.6em;
+    color: #9d9da6;
+  }
+
+  & .sd-dot {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--tone);
+  }
+
+  & .sd-turn[data-tone='eng'] { --tone: #60a5fa; }
+  & .sd-turn[data-tone='research'] { --tone: #34d399; }
+
+  & .sd-name {
+    color: #f1f1f3;
+  }
+
+  /* The result is the payoff: a step brighter than the rest of the output */
+  & .sd-result {
+    color: #cfcfd6;
+    text-wrap: pretty;
+  }
+
+  & .sd-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 9px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    white-space: pre;
+    transition: box-shadow 0.2s ease;
+  }
+
+  & .sd-input[data-focus] {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+  }
+
+  & .sd-placeholder {
+    position: absolute;
+    left: calc(12px + 1.6em + 0.6em + 9px);
+    color: #63636b;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  & .sd-placeholder[data-on] {
+    opacity: 1;
+  }
+
+  /* Phone column: a closer gutter; the window still runs well past the foot
+     and what shows of it stays wider than tall */
+  & .ss-stage[data-layout='compact'] {
+    --gutter: 16px;
+  }
+
+  & .ss-stage[data-layout='compact'] .sd-win {
+    height: 380px;
+  }
+
+  & .ss-stage[data-layout='compact'] .sd-turn {
+    padding-top: 10px;
+  }
+
+  & .ss-stage[data-layout='compact'] .sd-body {
+    padding: 4px 14px 80px;
+    font-size: 12px;
+  }
+}
