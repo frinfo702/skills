@@ -18,7 +18,7 @@ description: >-
 The floor, not the method. Each practice is cheap and applies to nearly every empirical ML project. None makes an idea good; skipping one can make a good idea look bad or a bad one look good.
 
 - **Doing the work:** apply the practices for the current stage without being asked. If the project already breaks one, say so in one line and go on; do not rewrite the user's setup unasked.
-- **Reviewing** a plan, code or results: report only the practices that fail, each with evidence (file:line or the number) and a fix. For training or evaluation code, also check every item in `references/silent-bugs.md`.
+- **Reviewing** a plan, code or results: report only the practices that fail, each with evidence (file:line or the number) and a fix. For training or evaluation code, also go through `references/review-checklist.md`.
 - **Every reply after a piece of work:** the outcome first, in a sentence or a figure; details after.
 
 Write in the user's language. Do not mention practice numbers or this skill unless asked.
