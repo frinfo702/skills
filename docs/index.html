@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Skills — frinfo702</title>
 <meta name="description" content="Agent skills for engineering, research and writing,.">
-<link rel="stylesheet" href="assets/demo.css">
 <style>
   :root {
     --bg: #fbfbfa;
@@ -97,12 +96,6 @@
   .copy.done { color: var(--text); }
   .copy.done .i-copy { opacity: 0; filter: blur(2px); transform: scale(0.8); }
   .copy.done .i-check { opacity: 1; filter: blur(0); transform: scale(1); }
-
-  /* ---------- hero demo: source in demo/, rebuild with `npm run build` there ---------- */
-  /* Space reserved at the stage's aspect, so nothing moves when the bundle loads */
-  #demo { margin-top: 40px; aspect-ratio: 552 / 352; }
-  @media (max-width: 567px) { #demo { aspect-ratio: 358 / 340; } }
-
 
   /* ---------- toolbar ---------- */
   .toolbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
@@ -242,7 +235,6 @@
         <svg class="i-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
       </button>
     </div>
-    <div id="demo" class="rise" style="--d:210ms" role="img" aria-label="An agent terminal: asked “ready to push?”, it uses audit-push and finds one issue; asked “is this comparison fair?”, it uses ml-research-practices."></div>
   </header>
 
   <section aria-labelledby="skills-h">
@@ -510,6 +502,5 @@ document.addEventListener("click", async e => {
 
 if (location.hash) go(decodeURIComponent(location.hash.slice(1)), false);
 </script>
-<script type="module" src="assets/demo.js"></script>
 </body>
 </html>
