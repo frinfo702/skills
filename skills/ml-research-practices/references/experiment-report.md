@@ -1,23 +1,23 @@
 # Experiment report
 
-Abstract to concrete, like a model release post or a paper: first what was found and what it means, then how. A reader who stops after the first section must still have the answer.
+Write from abstract to concrete, like a clear paper or model release post: start with what you found and what it means, then explain how you got it. A reader who stops after the first section should still walk away with the answer.
 
 ```markdown
 ## Result
-<!-- The question and the one-line answer, plus the headline figure or table. -->
+<!-- The question, the one-line answer, and one headline figure or table. -->
 
 ## Setup
-<!-- What was compared with what, at architecture level; the metrics. -->
+<!-- What was compared at a high level, plus the metrics used. -->
 
 ## Details
 <!-- Full tables and plots. Facts only. -->
 
 ## Discussion
-<!-- Interpretation: why it came out this way, threats to validity, next step. -->
+<!-- Interpretation: why it turned out this way, threats to validity, and next steps. -->
 ```
 
-- **Result:** e.g. "Adding X raises Macro-F1 on Z by 2.1 ± 0.4 pt (5 seeds) but doubles inference time." One figure or table at most three rows wide.
-- **Setup:** models, data and splits, training paradigm, the one thing that differs between arms. Not hyperparameter values; those live in the config, linked. Define each metric with a formula, its better direction, and its granularity (macro vs micro, per-sample vs corpus).
-- **Details:** units and ↑/↓ in headers, mean ± spread with n. No words of cause or judgment ("because", "suggests", "effective"): if a sentence stays true when the reader rejects your explanation, it belongs here; otherwise in Discussion.
-- **Discussion:** each claim tied to a number above, scoped to the data tested.
-- Every number links to the run it came from. No long walkthroughs of theory or settings.
+- **Result:** state the finding plainly, e.g. "Adding X raises Macro-F1 on Z by 2.1 ± 0.4 pt (mean ± SD, 5 seeds) but doubles inference time." Include at most one figure or a compact table of up to three rows.
+- **Setup:** describe the models, dataset and splits, training setup, and the single variable that differs between arms. Leave full hyperparameter lists in linked config files. Define every metric with its formula, which direction is better, and its granularity (such as macro vs. micro, or per-sample vs. corpus-level).
+- **Details:** include units and ↑/↓ arrows in table headers, and report mean ± SD or CI (stating which one, along with `n`). Avoid causal or judgmental words such as "because", "suggests", or "effective": if a sentence remains true even when a reader disagrees with your explanation, it belongs in Details; otherwise, put it in Discussion.
+- **Discussion:** tie every claim back to a specific number above, and keep conclusions scoped to the data and conditions tested.
+- Link every reported number to the run that produced it, and avoid long walkthroughs of background theory or boilerplate settings.

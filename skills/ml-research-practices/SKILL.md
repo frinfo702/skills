@@ -1,52 +1,51 @@
 ---
 name: ml-research-practices
 description: >-
-  Twelve baseline practices for empirical ML research that hold in almost any project and make it
-  better just by doing them: write the question and decision rule first, freeze a leak-free test
-  set, look at the data, build a dumb baseline and a sanity-checked pipeline before the method,
-  change one thing at a time under equal conditions, count only differences beyond rerun variance,
-  suspect bugs before stories, track every run, and report result first, details after.
-  Use when planning, implementing, running, interpreting or writing up an ML experiment, reviewing
-  training or evaluation code, an experiment PR, comparing a method with a baseline, or when results look too good or
-  too noisy, even if the skill is not named. Trigger e.g. "実験の基本", "まず何をすべき？",
-  "この実験設定大丈夫？", "比較がフェアか見て", "リークしてない？", "学習コードをレビューして",
-  "実験PRをレビューして",
-  "この結果どう読む？", "結果まとめて", "/ml-research-practices".
+  Baseline practices for empirical ML research that hold in almost any project: write the question
+  and decision rule first, freeze a leak-free test set, inspect the data, build a simple baseline
+  and sanity-checked pipeline before the method, change one thing at a time under equal conditions,
+  count only differences beyond rerun variance, suspect bugs before stories, track every run, and
+  report the result before the details. Use when planning, implementing, running, interpreting, or
+  writing up an ML experiment, reviewing training or evaluation code or an experiment PR, comparing
+  a method with a baseline, or when results look too good or too noisy, even if the skill is not
+  named. Trigger e.g. "実験の基本", "まず何をすべき？", "この実験設定大丈夫？",
+  "比較がフェアか見て", "リークしてない？", "学習コードをレビューして",
+  "実験PRをレビューして", "この結果どう読む？", "結果まとめて", "/ml-research-practices".
 ---
 
 # ML Research Practices
 
-The floor, not the method. Each practice is cheap and applies to nearly every empirical ML project. None makes an idea good; skipping one can make a good idea look bad or a bad one look good.
+These practices are the floor, not the method. Each one is cheap and applies to almost every empirical ML project. Following them will not make a weak idea good, but skipping them can easily make a good idea look bad or a bad idea look good.
 
-- **Doing the work:** apply the practices for the current stage without being asked. If the project already breaks one, say so in one line and go on; do not rewrite the user's setup unasked.
-- **Reviewing** a plan, code, an experiment PR or results: report only what fails, each with evidence (file:line or the number) and a fix. For code and PRs, go through `references/review-checklist.md`.
-- **Every reply after a piece of work:** the outcome first, in a sentence or a figure; details after.
+- **When doing the work:** apply the practices for the current stage automatically. If the project already violates one, point it out in one sentence and keep going; do not rewrite the user's setup unless asked.
+- **When reviewing** a plan, code, an experiment PR, or results: report only what fails, with concrete evidence (`file:line` or the specific number) and a suggested fix. For code and PRs, walk through `references/review-checklist.md`.
+- **In every reply after a piece of work:** state the outcome first in a sentence or a small figure/table, then give the details.
 
 Write in the user's language. Do not mention practice numbers or this skill unless asked.
 
 ## Before the experiment
 
-1. **Write the question and decision rule first.** What is tested, which metric decides, the prediction, and what you will do next for each outcome. If every outcome leads to the same next step, don't run it.
-2. **Fix the splits first; freeze the test set.** Split by the unit that must not cross (user, document, scene, time); for temporal data, train on the past and test on the future. Make every choice on validation. Use test once, at the end, and don't look inside it.
-3. **Look at the data yourself, train and validation only.** Raw examples, label distribution, duplicates, and inputs after preprocessing.
-4. **Rule out leakage.** Fit every preprocessing step (normalization, feature selection, augmentation, oversampling) after the split, on train only. Check for duplicates across splits, features that proxy the label or are unavailable at prediction time, and test data in pretraining corpora.
+1. **Write the question and decision rule first.** State what you are testing, which metric decides the outcome, what you expect to happen, and what you will do next under each result. If every outcome leads to the same next step, skip the experiment.
+2. **Fix the splits first and freeze the test set.** Split by the unit that must not leak across splits (user, document, scene, or time). For temporal data, train on the past and test on the future. Make all modeling and tuning choices on validation. Touch the test set once at the very end, and do not inspect individual test examples.
+3. **Look at the data yourself (train and validation only).** Inspect raw examples, label distributions, duplicates, and the actual inputs produced after preprocessing.
+4. **Rule out data leakage.** Fit stateful preprocessing (normalization, imputation, vocabulary, feature selection) after splitting, on the training set only, and apply it to validation and test. Apply data augmentation and oversampling after splitting, on the training set only (never on validation or test). Check for duplicates across splits, features that indirectly encode the label or will not exist at prediction time, and test examples overlapping with pretraining corpora.
 
 ## Pipeline before method
 
-5. **Dumb baselines and an end-to-end skeleton first.** Majority class, a linear model, an input-zeroed model. A dumb model that does too well means a leak. Ground prior work in papers you retrieved and read, never in memory (search with cito if available).
-6. **Grow from simple to complex, verifying each step.** Add one piece at a time and predict what it should do before checking. Before any real run: loss at init matches theory (e.g. `ln(C)` for C-class cross-entropy), the model overfits one batch, and you have looked at the exact batch fed to the model. Stage by stage: `references/training-recipe.md`.
+5. **Build simple baselines and an end-to-end skeleton first.** Start with a majority-class predictor, a linear model, and an input-zeroed model. If a trivial baseline scores surprisingly well, suspect leakage. When citing prior work, ground it in papers you actually retrieved and read rather than memory (search with `cito` if available).
+6. **Grow from simple to complex, verifying each step.** Add one component at a time and predict its effect before running it. Before any real training run, check three things: the initial loss matches theory (for example, `ln(C)` for C-class cross-entropy with uniform logits, or the class entropy if you initialize biases to class frequencies), the model can overfit a single tiny batch, and you have inspected the exact batch tensors fed into the model. For a step-by-step workflow, see `references/training-recipe.md`.
 
 ## Comparing
 
-7. **Change one thing; compare all arms under equal conditions.** Decide up front, for every hyperparameter other than the one under study, whether it is fixed or re-tuned with the same budget for every arm. Never compensate in one arm only. For tuning itself, use the `hyperparameter-tuning` skill.
-8. **Count only differences beyond rerun variance.** Rerun the same config with different seeds to see how much it moves; report intervals, never the best seed; correct for multiple comparisons when there are many.
+7. **Change one thing at a time and compare all arms under equal conditions.** Before running, decide for every other hyperparameter whether it stays fixed or gets retuned with the same budget for every arm. Never tune or adjust an extra knob in only one arm. For tuning itself, use the `hyperparameter-tuning` skill.
+8. **Only trust differences larger than rerun variance.** Rerun the same configuration with multiple seeds to measure how much it varies. Report intervals rather than the single best seed, and account for multiple comparisons when testing many variants.
 
 ## Reading results
 
-9. **Look past the final number.** Train and validation curves, per-slice results, failures sorted by hand into types, the raw outputs. Look for shortcuts.
-10. **When a result surprises you, suspect a bug first.** Decide whether the hypothesis, the design or the code is wrong before acting. Too-good results most of all.
+9. **Look past the headline number.** Inspect train and validation curves, per-slice metrics, raw model outputs, and failure cases grouped by hand. Actively look for shortcuts the model might be exploiting.
+10. **When a result surprises you, suspect a bug first.** Before building a story around an unexpected result, check whether the code, the experiment design, or the hypothesis is at fault. Be especially skeptical of results that look too good.
 
 ## Recording and reporting
 
-11. **Track every run,** failed ones included: resolved config, commit, data version, seed, the command that reproduces it.
-12. **Report abstract to concrete.** The result first, in a sentence plus a figure or table; then setup and details. Keep facts and interpretation apart; claim nothing beyond the data tested. Template: `references/experiment-report.md`.
+11. **Track every run, including failed ones.** Record the resolved config, git commit, data version, random seed, and the exact command needed to reproduce each run.
+12. **Report from abstract to concrete.** Put the takeaway first in one sentence with a compact figure or table, then give the setup and details. Keep facts separate from interpretation, and do not claim anything beyond the data you tested. See `references/experiment-report.md` for the template.
