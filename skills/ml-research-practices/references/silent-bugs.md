@@ -1,8 +1,13 @@
 # Silent bugs
 
-Bugs that let training run and produce plausible numbers. Check these before trusting any run, and when reviewing training or evaluation code (report each with file:line and why it changes results).
+Bugs that let training run and produce plausible numbers. Check every item when reviewing training or evaluation code, and report each one found with file:line and why it changes results.
 
 - Train/eval mode not switched (dropout, batch norm statistics).
+- Augmentation that changes the input but not the label (e.g. horizontal flip with left/right labels or coordinates).
+- Loss clipped instead of gradients.
+- Pretrained weights used with a different input normalization than they were trained with.
+- `view`/`reshape` used where `permute`/`transpose` was meant, mixing examples across the batch (check with the backprop dependency test in `training-recipe.md`).
+- Target leaking into the inputs, e.g. an off-by-one shift in sequence models.
 - Loss reduction wrong: mean vs sum, or averaging over padding.
 - Broadcasting in the loss (e.g. `(N,)` against `(N, 1)` silently becomes `(N, N)`).
 - Mask or padding / ignore index not applied in the loss or the metric.

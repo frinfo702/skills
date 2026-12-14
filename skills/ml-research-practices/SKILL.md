@@ -18,7 +18,7 @@ description: >-
 The floor, not the method. Each practice is cheap and applies to nearly every empirical ML project. None makes an idea good; skipping one can make a good idea look bad or a bad one look good.
 
 - **Doing the work:** apply the practices for the current stage without being asked. If the project already breaks one, say so in one line and go on; do not rewrite the user's setup unasked.
-- **Reviewing** a plan, code or results: report only the practices that fail, each with evidence (file:line or the number) and a fix.
+- **Reviewing** a plan, code or results: report only the practices that fail, each with evidence (file:line or the number) and a fix. For training or evaluation code, also check every item in `references/silent-bugs.md`.
 - **Every reply after a piece of work:** the outcome first, in a sentence or a figure; details after.
 
 Write in the user's language. Do not mention practice numbers or this skill unless asked.
@@ -33,7 +33,7 @@ Write in the user's language. Do not mention practice numbers or this skill unle
 ## Pipeline before method
 
 5. **Dumb baselines and an end-to-end skeleton first.** Majority class, a linear model, an input-zeroed model. A dumb model that does too well means a leak. Ground prior work in papers you retrieved and read, never in memory (search with cito if available).
-6. **Sanity-check the pipeline.** Loss at init matches theory (e.g. `ln(C)` for C-class cross-entropy); the model overfits one batch; the usual silent bugs are ruled out (`references/silent-bugs.md`).
+6. **Grow from simple to complex, verifying each step.** Add one piece at a time and predict what it should do before checking. Before any real run: loss at init matches theory (e.g. `ln(C)` for C-class cross-entropy), the model overfits one batch, and you have looked at the exact batch fed to the model. Stage by stage: `references/training-recipe.md`.
 
 ## Comparing
 
