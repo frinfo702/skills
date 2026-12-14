@@ -8,7 +8,7 @@ npx skills@latest add frinfo702/skills
 
 ## Paper search
 
-The research skills search papers with [cito](https://cito.fim.ai/). Add its MCP server to each agent:
+`ml-research-practices` searches papers with [cito](https://cito.fim.ai/). Add its MCP server to each agent:
 
 ```bash
 claude mcp add --transport http cito https://api.cito.fim.ai/mcp   # Claude Code
