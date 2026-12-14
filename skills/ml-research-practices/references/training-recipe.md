@@ -43,11 +43,11 @@ Trade some training fit for validation performance, roughly in order of reliabil
 - Train long enough and select the checkpoint afterwards on validation instead of early stopping. A larger model with this selection often beats a smaller one.
 - Look at first-layer weights and internal activations: noise or odd artifacts point to bugs.
 
-Batch size is not a regularizer here: see `tuning.md`.
+Batch size is not a regularizer here (see the `hyperparameter-tuning` skill).
 
 ## 5. Tune
 
-See `tuning.md`.
+Use the `hyperparameter-tuning` skill.
 
 ## 6. Final performance
 

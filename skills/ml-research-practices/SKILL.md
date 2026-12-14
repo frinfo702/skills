@@ -38,7 +38,7 @@ Write in the user's language. Do not mention practice numbers or this skill unle
 
 ## Comparing
 
-7. **Change one thing; compare all arms under equal conditions.** Decide up front, for every hyperparameter other than the one under study, whether it is fixed or re-tuned with the same budget for every arm. Never compensate in one arm only. Tuning: `references/tuning.md`.
+7. **Change one thing; compare all arms under equal conditions.** Decide up front, for every hyperparameter other than the one under study, whether it is fixed or re-tuned with the same budget for every arm. Never compensate in one arm only. For tuning itself, use the `hyperparameter-tuning` skill.
 8. **Count only differences beyond rerun variance.** Rerun the same config with different seeds to see how much it moves; report intervals, never the best seed; correct for multiple comparisons when there are many.
 
 ## Reading results
