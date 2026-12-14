@@ -50,7 +50,12 @@
   a { color: inherit; }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
   code, .mono { font-family: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace; font-size: 13px; letter-spacing: 0; }
-  :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 8px; }
+  /* Keyboard focus without a frame: the focused control takes a quiet fill,
+     the same one hover uses, so Tab still shows where you are */
+  :focus-visible { outline: none; }
+  .row:focus-visible, .chip:focus-visible, .copy:focus-visible { background: var(--hover); }
+  .prompt:focus-visible, .seg button:focus-visible { background: var(--line); }
+  footer a:focus-visible { color: var(--text); text-decoration: underline; }
 
   main { max-width: 600px; margin: 0 auto; padding: 96px 24px 120px; }
   section { margin-top: 72px; }
@@ -456,7 +461,10 @@ $("#flows").innerHTML = FLOWS.map(f => `
   </div>`).join("");
 
 // ---------- jump to a skill ----------
-function go(name, smooth = true) {
+// From a chip: scroll smoothly and move focus to the row, so keyboard users
+// land where they jumped. From the URL on load: neither, so no focus ring
+// appears before anyone has touched the page.
+function go(name, fromChip = true) {
   const item = document.getElementById(name);
   if (!item || !byName[name]) return;
   if (item.hidden) {
@@ -466,8 +474,8 @@ function go(name, smooth = true) {
   }
   setOpen(item, true);
   history.replaceState(null, "", "#" + name);
-  item.scrollIntoView({ behavior: smooth && !reduceMotion() ? "smooth" : "auto", block: "start" });
-  $(".row", item).focus({ preventScroll: true });
+  item.scrollIntoView({ behavior: fromChip && !reduceMotion() ? "smooth" : "auto", block: "start" });
+  if (fromChip) $(".row", item).focus({ preventScroll: true });
 }
 
 // ---------- copy ----------
