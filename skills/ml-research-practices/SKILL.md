@@ -7,9 +7,10 @@ description: >-
   change one thing at a time under equal conditions, count only differences beyond rerun variance,
   suspect bugs before stories, track every run, and report result first, details after.
   Use when planning, implementing, running, interpreting or writing up an ML experiment, reviewing
-  training or evaluation code, comparing a method with a baseline, or when results look too good or
+  training or evaluation code, an experiment PR or a paper, comparing a method with a baseline, or when results look too good or
   too noisy, even if the skill is not named. Trigger e.g. "実験の基本", "まず何をすべき？",
   "この実験設定大丈夫？", "比較がフェアか見て", "リークしてない？", "学習コードをレビューして",
+  "実験PRをレビューして", "この論文の実験おかしくない？",
   "この結果どう読む？", "結果まとめて", "/ml-research-practices".
 ---
 
@@ -18,7 +19,7 @@ description: >-
 The floor, not the method. Each practice is cheap and applies to nearly every empirical ML project. None makes an idea good; skipping one can make a good idea look bad or a bad one look good.
 
 - **Doing the work:** apply the practices for the current stage without being asked. If the project already breaks one, say so in one line and go on; do not rewrite the user's setup unasked.
-- **Reviewing** a plan, code or results: report only the practices that fail, each with evidence (file:line or the number) and a fix. For training or evaluation code, also go through `references/review-checklist.md`.
+- **Reviewing** a plan, code, an experiment PR, a paper or results: report only what fails, each with evidence (file:line, section or the number) and a fix. For code, PRs and papers, go through `references/review-checklist.md`.
 - **Every reply after a piece of work:** the outcome first, in a sentence or a figure; details after.
 
 Write in the user's language. Do not mention practice numbers or this skill unless asked.
