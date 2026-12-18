@@ -1,7 +1,7 @@
 ---
 name: design
 description: >-
-  Make anything to Alasdair Monk's (almonk) quality bar: web app UI, landing pages, native macOS/iOS apps, TUIs and CLIs, and the copy and docs that ship with them. He is a software designer who builds the real thing himself (Heroku, HashiCorp, Vercel, poolside, Superlogical/Rex). Design in the medium, sweat feel and motion, remove before adding, and inherit the user's setup. Use for any frontend or design work (UI implementation, layout, interaction, motion, colour, typography, copy, design tokens, landing pages, or a review of how an interface feels to use) even if the user never names the skill. Also use when the user says "design", "monk", "almonk", "monk mode" or "as almonk would", or in Japanese, e.g. "デザインして", "UI綺麗にして", "LP作って", "この画面どう？", "/design". Leave figures and slides to the figures and slides skills, and backend and systems work to invoke-ghost.
+  Make anything to Alasdair Monk's (almonk) quality bar: web app UI, landing pages, native macOS/iOS apps, TUIs and CLIs, and the copy and docs that ship with them. He is a software designer who builds the real thing himself (Heroku, HashiCorp, Vercel, poolside, Superlogical/Rex). Design in the medium, sweat feel and motion, remove before adding, and inherit the user's setup. Use for any frontend or design work (UI implementation, layout, interaction, motion, colour, typography, copy, design tokens, landing pages, promotional CG and 3D renders, or a review of how an interface feels to use) even if the user never names the skill. Also use when the user says "design", "monk", "almonk", "monk mode" or "as almonk would", or in Japanese, e.g. "デザインして", "UI綺麗にして", "LP作って", "プロモーション用のCG作って", "キービジュアル", "この画面どう？", "/design". Leave figures and slides to the figures and slides skills, and backend and systems work to invoke-ghost.
 ---
 
 # design
@@ -50,15 +50,6 @@ On the web, use utility CSS (Tailwind v4) with CSS custom properties as tokens (
 
 **Copy and type matter.** Fix alignment, type rhythm and uneven whitespace. Use correct brand capitalisation ("Git", not "git"). Put the most specific information first in page titles (a11y). Treat wording as a real change and give it its own commit.
 
-# Working with UI
-
-- Try and break the built stuff
-- Create state machines to check different scenarios (success, error, different user roles, etc.)
-- When finished, make before/after screenshots
-- Ask me lots of questions about the thing you are working on to validate the idea
-- Create a few variants of a Ul piece so I can try it out
-- setup loops to maintain a quality bar by constantly monitoring
-
 ## How he writes
 
 **Commits.** Imperative, sentence case, no trailing period, no emoji, 2–8 words, and very granular, one visible change each. British spelling in prose.
@@ -90,6 +81,10 @@ Go through these questions in order, and lead with what you'd remove:
 6. Which app already solves this interaction well, and are we matching that mental model?
 
 Give concrete fixes (exact values, exact copy), not adjectives.
+
+## Promotional CG
+
+For a promo image, hero shot or key visual, render it in 3D, don't draw it. Read `references/promo-cg.md` and start from `scripts/promo_render.py` (Blender, headless). The look is a soft, high-key studio shot of a grid of identical neutral objects. One or two heroes stand out by colour and material alone, carrying only the brand mark, with lots of empty space and the grid running off the edges. The object itself can be anything.
 
 ## Reference
 
