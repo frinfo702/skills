@@ -261,7 +261,7 @@
 const GROUPS = {
   eng:      { label: "Engineering" },
   research: { label: "Research" },
-  visual:   { label: "Figures & slides" },
+  visual:   { label: "Design & visuals" },
   writing:  { label: "Writing" },
   persona:  { label: "Personas" },
 };
@@ -310,6 +310,10 @@ const SKILLS = [
     body: "After Terence Tao: take a hard problem apart, work on paper, put it back together. The AI is a tool beside the whiteboard, and you hold the pen.",
     prompts: ["help me think through this proof", "don’t just give me the answer"], pairs: ["teachme"] },
 
+  { name: "design", group: "visual",
+    summary: "Anything, to Alasdair Monk’s bar",
+    body: "Web UI, landing pages, native apps, TUIs and their copy. Design in the medium, sweat feel and motion, remove before adding, and inherit the user’s setup.",
+    prompts: ["polish this settings screen", "make a landing page for this tool"], pairs: ["figures", "invoke-ghost"] },
   { name: "figures", group: "visual",
     summary: "One claim per figure",
     body: "Rules for papers, design docs, benchmarks and blog posts. No title, caption or claim inside the image. All figure text in English. Drawn with Typst.",
@@ -339,11 +343,7 @@ const SKILLS = [
   { name: "invoke-ghost", group: "persona",
     summary: "Work like Mitchell Hashimoto",
     body: "For backend and systems work. Understand it end to end, build library first, benchmark the hot path, assert invariants, and add a regression test for every bug.",
-    prompts: ["ghost mode", "design the storage layer"], pairs: ["invoke-monk"] },
-  { name: "invoke-monk", group: "persona",
-    summary: "Work like Alasdair Monk",
-    body: "For frontend and design work. Design in the medium, sweat feel and motion, remove before adding, and ship small sharp tools fast.",
-    prompts: ["monk mode", "polish this settings screen"], pairs: ["invoke-ghost"] },
+    prompts: ["ghost mode", "design the storage layer"], pairs: ["design"] },
 ];
 
 const FLOWS = [
