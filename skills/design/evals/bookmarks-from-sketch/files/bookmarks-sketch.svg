@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640">
+  <rect width="960" height="640" fill="#faf9f6"/>
+  <!-- rough hand-drawn frame -->
+  <rect x="24" y="24" width="912" height="592" rx="6" fill="none" stroke="#222" stroke-width="3" stroke-dasharray="10 5"/>
+  <!-- title -->
+  <text x="56" y="82" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="34" fill="#222">Team Links</text>
+  <!-- search -->
+  <rect x="286" y="52" width="330" height="42" rx="6" fill="none" stroke="#222" stroke-width="2.5" transform="rotate(-0.6 286 52)"/>
+  <text x="302" y="80" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="20" fill="#555">search links...</text>
+  <!-- add button -->
+  <rect x="742" y="50" width="158" height="44" rx="6" fill="none" stroke="#222" stroke-width="3" transform="rotate(0.8 742 50)"/>
+  <text x="764" y="80" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="22" fill="#222">+ Add link</text>
+  <!-- divider under header -->
+  <path d="M44 120 L 916 126" stroke="#222" stroke-width="2" stroke-dasharray="4 6"/>
+
+  <!-- left nav -->
+  <text x="56" y="176" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="24" font-weight="bold" fill="#222">All links</text>
+  <text x="56" y="224" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="22" fill="#444">★ Favorites</text>
+  <text x="56" y="272" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="22" fill="#444">Archive</text>
+  <text x="56" y="320" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="22" fill="#444">Tags</text>
+  <path d="M210 140 Q 204 300 212 540" stroke="#222" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+
+  <!-- bookmark list rows -->
+  <!-- row 1 -->
+  <rect x="248" y="156" width="44" height="44" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+  <text x="308" y="174" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="22" fill="#222">Designing Data-Intensive Applications - notes</text>
+  <text x="308" y="200" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="16" fill="#666">notion.so/team/ddia-notes</text>
+  <rect x="790" y="164" width="86" height="28" rx="14" fill="none" stroke="#222" stroke-width="2"/>
+  <text x="806" y="184" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="15" fill="#222">Reading</text>
+  <text x="898" y="186" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="28" fill="#444">...</text>
+  <path d="M248 224 L 908 220" stroke="#222" stroke-width="1.5" stroke-dasharray="3 6"/>
+
+  <!-- row 2 -->
+  <rect x="248" y="242" width="44" height="44" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+  <text x="308" y="260" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="22" fill="#222">How we cut p95 latency by 40%</text>
+  <text x="308" y="286" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="16" fill="#666">engineering.acme.internal/blog/2026/11/p95-latency</text>
+  <rect x="766" y="250" width="110" height="28" rx="14" fill="none" stroke="#222" stroke-width="2"/>
+  <text x="782" y="270" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="15" fill="#222">Engineering</text>
+  <text x="898" y="272" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="28" fill="#444">...</text>
+  <path d="M248 310 L 908 306" stroke="#222" stroke-width="1.5" stroke-dasharray="3 6"/>
+
+  <!-- row 3 -->
+  <rect x="248" y="328" width="44" height="44" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+  <text x="308" y="346" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="22" fill="#222">Team offsite 2027 - shared doc</text>
+  <text x="308" y="372" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="16" fill="#666">docs.google.com/document/d/1xQ...</text>
+  <rect x="782" y="336" width="94" height="28" rx="14" fill="none" stroke="#222" stroke-width="2"/>
+  <text x="798" y="356" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="15" fill="#222">Planning</text>
+  <text x="898" y="358" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="28" fill="#444">...</text>
+  <path d="M248 396 L 908 392" stroke="#222" stroke-width="1.5" stroke-dasharray="3 6"/>
+
+  <!-- note at bottom -->
+  <text x="260" y="548" font-family="Bradley Hand, Comic Sans MS, cursive" font-size="18" fill="#777">(sketch only - ignore colors/spacing)</text>
+</svg>

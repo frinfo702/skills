@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: budgeting-app-icon
+expected_outcome: |
+  The agent picks one budgeting concept, states its tool choice, builds a layered macOS icon source for current appearances (light, dark, tinted), tests the silhouette at 16px, keeps text out, checks the icon in real contexts like Dock and Finder, and renders/inspects it before reporting.
