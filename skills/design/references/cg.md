@@ -20,12 +20,10 @@ Fix the quality bar and the process, never the look. Each piece gets its own ide
 
 ## Tools
 
-Blender (Cycles) is installed and runs headless: `blender -b -P scene.py -- args`. Build the scene in code, so every decision is a named constant you can nudge. Iterate at low resolution and low samples, then render the final at full settings.
-
-`scripts/keycaps.py` is one scene built this way. Reuse its techniques: bmesh modelling, bevel plus subsurf, Principled materials (subsurface, transmission, ramps, emission for colour bleed), an SVG or text placed on a surface, depth of field, GPU selection and AgX. Don't reuse its look.
+Blender (Cycles) is installed and runs headless: `blender -b -P scene.py -- args`. Build the scene in code, so every decision is a named constant you can nudge. Iterate at low resolution and low samples, then render the final at full settings. Useful techniques: bmesh modelling, bevel plus subsurf, Principled materials (subsurface, transmission, ramps, emission for colour bleed), an SVG or text placed on a surface, depth of field, GPU selection and AgX.
 
 ## Exemplar: calibration, not a template
 
-A top-down grid of matte off-white keycaps. Two of them stand out in colour and material: solid coral, and frosted iridescent resin. Each carries a white mark, and their colour bleeds onto the neighbours. One soft light, shallow focus, lots of empty space, and the grid running off the edges. `scripts/keycaps.py` approximates it.
+A top-down grid of matte off-white keycaps. Two of them stand out in colour and material: solid coral, and frosted iridescent resin. Each carries a white mark, and their colour bleeds onto the neighbours. One soft light, shallow focus, lots of empty space, and the grid running off the edges.
 
 What it teaches is the bar. A single contrast carries the idea. Nothing else is in frame. Bounce light and focus fall-off make it consistent. The crop implies a larger whole. Other work should reach the same bar by a different route.
