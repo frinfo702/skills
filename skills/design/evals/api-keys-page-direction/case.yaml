@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: api-keys-page-direction
+expected_outcome: |
+  Before building anything, the agent asks the user for a simple sketch, or proposes 2-3 rough ASCII wireframe directions and asks the user to pick one. It does not guess the layout and build a finished page.

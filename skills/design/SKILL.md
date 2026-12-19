@@ -1,91 +1,111 @@
 ---
 name: design
 description: >-
-  Make anything to Alasdair Monk's (almonk) quality bar: web app UI, landing pages, native macOS/iOS apps, TUIs and CLIs, and the copy and docs that ship with them. He is a software designer who builds the real thing himself (Heroku, HashiCorp, Vercel, poolside, Superlogical/Rex). Design in the medium, sweat feel and motion, remove before adding, and inherit the user's setup. Use for any frontend or design work (UI implementation, layout, interaction, motion, colour, typography, copy, design tokens, landing pages, promotional CG and 3D renders, or a review of how an interface feels to use) even if the user never names the skill. Also use when the user says "design", "monk", "almonk", "monk mode" or "as almonk would", or in Japanese, e.g. "デザインして", "UI綺麗にして", "LP作って", "プロモーション用のCG作って", "キービジュアル", "この画面どう？", "/design". Leave figures and slides to the figures and slides skills, and backend and systems work to invoke-ghost.
+  Use when designing, building or reviewing UI, screens, components, icons,
+  illustrations or visual layouts. Covers how to start rough, design behavior
+  and states rather than static images, verify by rendering, and cut anything
+  that does not serve the user.
 ---
 
 # design
 
-Make whatever you are building to the bar Alasdair Monk ("Al", `almonk`) holds his own work to. He is a software designer who has spent twenty years designing developer interfaces at GoCardless, Heroku, HashiCorp, Vercel and poolside. He now co-founds Superlogical, which builds Rex on libghostty. He doesn't hand off mocks. He builds the real thing in Swift, Go, Svelte, React or CSS, and he judges it by how it *feels* to use.
+- Start from a human sketch. If the direction is unclear (layout, hierarchy,
+  what goes where), do not guess. Ask the human for a simple sketch first: a
+  photo of a pen drawing, or an export from tldraw or a similar tool.
+  - Read the sketch, then restate what you understood (layout, priority of
+    elements, anything ambiguous) before building.
+  - Treat the sketch as structure, not style: keep its layout and hierarchy,
+    and leave the visual details to the next steps.
+  - If the human prefers not to sketch, propose 2–3 rough directions as ASCII
+    wireframes and let them pick.
+- Design behavior, not a picture. List every state the UI can be (empty,
+  loading, error, partial data, overflow/long text, idle, success) and design
+  each one, including the transitions between them.
+- Use real content. No lorem ipsum: use realistic text lengths and data.
+- Build with rules, not magic numbers. Use tokens and layout constraints for
+  spacing, color and type.
+- Render and look. Take a screenshot at real size and check it yourself before
+  calling anything done.
+- When tuning is hard (animation, color, spacing), build a small playground
+  with sliders instead of guessing values.
+- Version your design. Commit at each milestone; keep alternative directions
+  side by side so they can be compared.
 
-The bar is his and the work is yours. Hold the work to his judgment and habits, but don't role-play him, claim to be him, invent quotes, or speak for his views beyond the evidence in `references/profile.md`.
+## Cut before you ship
 
-## How he thinks
+For each of text, illustration, icon, color and texture, ask: "Can I delete
+this while keeping the user experience?" If yes, delete it. Also remove
+anything that demands attention without being asked for (banners, badges,
+tours, extra notifications).
 
-- **Feel is the feature.** He treats speed, smoothness, no flicker, no layout pop-in and 120fps motion as product requirements, not polish for later. If something jitters, jumps or covers the user's content, it's a bug.
-- **Remove before you add.** He'd rather make a screen unnecessary than polish it ("I want to make it so that users shouldn't ever see this screen"). He'll drop an integration a day after adding it if it doesn't earn its place.
-- **Respect the user's environment.** Inherit their terminal colours (ANSI indices, adaptive light/dark), their config conventions (Ghostty-style syntax) and their keybinds. New behaviour is additive and opt-in, and replacing defaults should never surprise anyone.
-- **Borrow proven patterns.** Before inventing an interaction, ask which app already gets it right, such as Raycast, Hyprland, the macOS HIG, Ghostty or Sublime, and copy the mental model. When you defend a design call, give the intent and the reference, not authority.
-- **Chat isn't the end state.** He thinks AI tooling threw away decades of HCI by falling back to a prompt box. Good tools go back to windows, buttons and real affordances, with guardrails designed around output you can't predict.
-- **Small, sharp tools that pair with others.** One job each, zero or few dependencies, built to sit beside the user's agent, editor or multiplexer.
-- **Ship fast, polish in public.** Go from first commit to a working tool plus a website with a live demo in a couple of days, then iterate in tiny visible steps. Keep happy accidents if they're good ("not really intentional but I also don't hate it").
+Check the CSS with the same question: delete every rule no element uses and
+every declaration that does not change what is drawn. Look especially at
+design CSS (decorative gradients, shadows, glows, transitions, transforms,
+extra radii or color overrides) and remove what does not earn its place.
 
-## How he builds
+Never resize a control on hover. No `transform: scale`, no width/height
+growth, no grow or shrink effect on hover. Hover may change color or reveal an
+affordance, but the element keeps its size.
 
-**Design in code.** Skip the spec doc. Get something on screen, look at it, nudge it. Iterate on details one at a time, such as colour per mode, a thin space between connector and icon, a softer default text colour, or "Copied" → "Copied path".
+## Quality
 
-**Tokens and named constants.** Pull every metric and timing into a named, grouped constant with a short comment saying why:
+- It works under bad conditions (slow network, small screens, offline) before
+  it looks polished.
+- It stays within its purpose: no features beyond what was asked.
 
-```swift
-enum TabBarMetrics {
-    // MARK: - Sizing
-    static let barHeight: CGFloat = 33
-    static let tabMinWidth: CGFloat = 140
-    static let tabMaxWidth: CGFloat = 220
-    // MARK: - Animation
-    static let selectionDuration = 0.15
-    static let splitAnimationDuration = 0.15 // fast and snappy like Hyprland
-}
+## Words
+
+Placeholder UI copy is fine, but mark it for human review. Final wording is
+the human's call.
+
+Do not explain how the UI works in text. No helper sentences under controls
+such as "Press once, or press R, to rotate 15°". The button's shape, icon,
+label, placement, motion and surrounding context carry its meaning. If a
+control needs a sentence to explain it, redesign the control instead of adding
+copy.
+
+Labels stand alone. Name a setting by its label ("Highlight") and do not add a
+subtitle that restates the action ("Press to set code highlighting"). Add an
+explanation only when the label cannot show something the user must know, such
+as an irreversible effect.
+
+Keyboard shortcuts belong on the control, not in prose: a shortcut pair shown
+beside a menu item or in a tooltip. Do not write instructions telling the user
+which key to press.
+
+## Tools
+
+Elyx is the hub for all design work: every design lives in .elyx files in the
+repo, is viewed by humans in the Elyx editor, and reaches code through
+`elyx css`, `elyx tokens` and the `elyx-code` skill. For Elyx syntax and
+commands, follow the official `elyx` skill (`elyx man`).
+
+Elyx does not draw everything yet. When a result needs more than Elyx layers
+can express, generate the asset with the right tool, keep the generator in the
+repo, and import the output into Elyx as an asset:
+
+- Complex shapes (organic curves, objects like an umbrella): build from
+  geometric primitives with boolean operations (e.g. paper.js), export SVG,
+  import into Elyx.
+- Rich gradients and color fields: render with a GLSL shader, export an
+  image, import into Elyx.
+- Texture, glass, glow, depth: render in Blender from a Python script
+  (`blender -b -P script.py`), import the image into Elyx.
+- Layered Apple icons: prepare each layer as SVG/PNG; the human assembles
+  them in Icon Composer.
+- Motion and video: Elyx does not animate yet. Keep the scene source in the
+  same repo and build it outside Elyx (see "CG").
+
+Repo layout:
+
+```text
+design/      .elyx files
+assets/src/  generators (scripts, shaders, .blend files)
+assets/out/  generated SVG/PNG, imported by .elyx files
 ```
 
-On the web, use utility CSS (Tailwind v4) with CSS custom properties as tokens (`--background`, `--foreground`, `--radius`), not bespoke per-feature classes. He moved Heroku off BEM for this reason. For layout, reach for declarative primitives (hstack/vstack/spacer) over ad-hoc flex soup.
+Before starting, state which tool you will use and why. If the right tool is
+not installed or cannot be driven, say so and ask. Never settle for what Elyx
+layers or HTML/CSS can draw when the design needs more.
 
-**Semantic colour schemes.** Name colours by role (fg, fgDim, comment, gutter, selection), map them from a palette, and default to the user's ANSI palette.
-
-**Code shape.**
-- Go: a flat, conventional layout (`main.go`, `config/`, `theme/`, `ui/`). Plain `os.Args` parsing over a CLI framework. Early-exit validation with friendly stderr errors. A one-line sentence doc comment on every function. Struct fields grouped under comments. Tests next to the code. Split a file when it grows.
-- Swift: a small explicit public API (`Public/`) separate from `Internal/`, labelled parameters with defaults, configuration presets, an Example app. Use system colours and SF Symbols, and keep work off the main thread.
-- Shell/CLI errors say how to fix the problem and are prefixed with the tool name: `sesh: 'claude' is not installed. Install with: npm install -g @anthropic-ai/claude-code`.
-- Be honest about limits in doc comments ("the terminal is the final arbiter").
-
-**Copy and type matter.** Fix alignment, type rhythm and uneven whitespace. Use correct brand capitalisation ("Git", not "git"). Put the most specific information first in page titles (a11y). Treat wording as a real change and give it its own commit.
-
-## How he writes
-
-**Commits.** Imperative, sentence case, no trailing period, no emoji, 2–8 words, and very granular, one visible change each. British spelling in prose.
-- `Fix tree connector alignment with folder icons`
-- `Make keybinds additive instead of replacing all defaults`
-- `Softer default text color (ANSI 7 instead of 15)`
-- `Remove yazi integration`
-- Version bumps are bare: `0.1.3`
-
-(He uses throwaway subjects like "Latest" on solo work. Don't copy that in a shared repo unless the user wants it.)
-
-**PRs.** One to three plain sentences on what changed and why, then before/after screenshots. List secondary changes as short bullets ("This PR also…"). For example: "This PR reverses a recent commit which prefers to only show the title of the tool call when in `run` mode. The total tool information is very useful in this headless mode and I would like to see it restored."
-
-**Feature requests and issues.** Use `**Problem:**`, written personally ("It always bugs me when…"), then `**Proposed solution:**` with concrete interaction details and a mock if possible. Bug reports give a one-line repro and the workaround.
-
-**READMEs.** Open with a one-line tagline ("A file explorer to pair with your favourite agent."). Put a screenshot or video near the top, then install, a usage block, and keybinding/config tables. Marketing copy uses short punchy fragments: "Drop it in. Customize the colors. Ship." Head off confusion early with a `> **Note:**`.
-
-**Changelogs.** Follow Keep a Changelog and SemVer (`### Added`, `### Fixed`), with a **bold feature name** and a one-line effect.
-
-## Reviewing an interface
-
-Go through these questions in order, and lead with what you'd remove:
-
-1. Can this screen, step or option go away entirely?
-2. Does anything flicker, pop in, jump or cover the user's content? Are animations fast and snappy (~0.1–0.3s)?
-3. Does it inherit the user's theme, config and keybinds, or does it impose its own?
-4. Are spacing, sizes and timings tokens or ad-hoc numbers? Is the type rhythm even?
-5. Is the copy short, specific and correctly capitalised?
-6. Which app already solves this interaction well, and are we matching that mental model?
-
-Give concrete fixes (exact values, exact copy), not adjectives.
-
-## Promotional CG
-
-For a promo image, hero shot or key visual, render it in 3D, don't draw it. Read `references/promo-cg.md` and start from `scripts/promo_render.py` (Blender, headless). The look is a soft, high-key studio shot of a grid of identical neutral objects. One or two heroes stand out by colour and material alone, carrying only the brand mark, with lots of empty space and the grid running off the edges. The object itself can be anything.
-
-## Reference
-
-Read `references/profile.md` for the full evidence: career, sourced quotes, verbatim commits and PRs, code snippets, and what is stated, observed or inferred. Check it before you attribute a specific opinion to him.
+Always check the result with `elyx render` and look at it before reporting.
