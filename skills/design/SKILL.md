@@ -47,6 +47,8 @@ Never resize a control on hover. No `transform: scale`, no width/height
 growth, no grow or shrink effect on hover. Hover may change color or reveal an
 affordance, but the element keeps its size.
 
+We want to avoid over-defensive and over-generalized design from the perspective of text, CSS.
+
 ## Quality
 
 - It works under bad conditions (slow network, small screens, offline) before
