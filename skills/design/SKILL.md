@@ -129,26 +129,27 @@ earn their place. Avoid over-defensive, over-generalized copy and CSS.
 - The UI stays within scope and adds no features beyond what was requested.
 - Accessibility is a baseline requirement. Text contrast is at least 4.5:1, or
   3:1 for large text. Every interactive element has a visible `:focus-visible`
-  style and full keyboard access, and touch targets measure at least 44×44px.
-  No information appears only on hover, pages never scroll horizontally, and
-  text never overflows its container.
+  style and full keyboard access. Touch targets measure at least 44×44px on
+  touch-capable interfaces and remain comfortable to hit on dense desktop
+  toolbars. No information appears only on hover, pages never scroll
+  horizontally, and text never overflows its container.
 
 ## Motion
 
-- Animate only with a clear purpose: to give feedback, signal a state change,
-  preserve spatial continuity, or soften an abrupt transition. The more
-  frequently an interaction occurs, the less it should animate;
-  keyboard-triggered actions should not animate at all.
+- Animate only with a clear purpose: feedback, a state change, spatial
+  continuity, or softening an abrupt transition. The more frequently an
+  interaction occurs, the less it should animate; high-frequency repeated
+  keyboard actions (such as arrow-key navigation) should not animate.
 - One orchestrated transition works better than an effect on every section or
   card.
 - Never resize a control on hover (avoid `transform: scale`, width, or height
   changes on hover); change color or reveal an affordance while keeping its
   size fixed.
 - Animate only `transform` and `opacity`; never use `transition: all`. Use
-  `ease-out` for entrances and exits, and avoid `ease-in`. Keep UI motion
-  under roughly 300ms, with exits running faster than entrances. Start
-  entering elements from a slightly smaller scale and reduced opacity rather
-  than from `scale(0)`.
+  `ease-out` for entrances and exits, `ease-in-out` for on-screen movement, and
+  avoid `ease-in`. Keep UI motion under roughly 300ms, with exits faster than
+  entrances, and start entering elements from a slightly smaller scale and
+  reduced opacity rather than `scale(0)`.
 - Provide a `prefers-reduced-motion` fallback for every animation, and ensure
   content remains visible when motion is disabled.
 
@@ -157,8 +158,8 @@ earn their place. Avoid over-defensive, over-generalized copy and CSS.
 Placeholder UI copy is fine as long as it is marked for human review. The
 final wording is always the human's decision.
 
-- Use the user's vocabulary rather than internal system terms, such as
-  "Notifications".
+- Use the user's vocabulary (such as "Notifications") rather than internal
+  system terms (such as "Webhook config").
 - Name both the action and its object on buttons, as in "Save changes". Keep
   that verb consistent throughout the flow so that "Publish" leads to
   "Published".
@@ -167,17 +168,18 @@ final wording is always the human's decision.
 
 ## Review
 
-- Render the result and inspect it before calling the work done. Capture
-  screenshots at actual viewport sizes, including a narrow phone and a wide
-  desktop, with real content across every state, and verify keyboard
-  navigation.
+- Render the result and inspect it before calling the work done. For UI,
+  capture screenshots at actual viewport sizes—including a narrow phone and a
+  wide desktop—with real content across every state, and verify keyboard
+  navigation. For icons and artwork, inspect both small sizes (such as 16px)
+  and full size in real contexts.
 - Fix the deepest broken layer first: content, claims, and copy come first;
   structure comes second; surface styling comes last. Restyling a hollow
   screen leaves it hollow.
 - Address the biggest issue first, and remove one more unnecessary element
   before finishing.
-- Revisit the work with fresh eyes, in a new context or the next day, and
-  compare it with an established product that does the same job.
+- Revisit the work with fresh eyes (for example, in a separate review pass)
+  and compare it with an established product that does the same job.
 - Report what was verified and what was not. A clean review is a valid
   outcome; do not pad it with marginal findings.
 
