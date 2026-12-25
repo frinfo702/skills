@@ -1,204 +1,212 @@
 ---
 name: design
 description: >-
-  Designs, builds and reviews UI, screens, components, icons, illustrations and layouts. Use when making or changing anything visual, except paper figures and charts (figures).
+  Designs, builds, and reviews UI, screens, components, icons, illustrations,
+  and layouts. Use when making or changing anything visual, except paper
+  figures and charts (figures).
 ---
 
 # design
 
-- Start from a human sketch. When the layout, the hierarchy or the placement
-  of elements is unclear, ask the human for a simple sketch instead of
-  guessing. A photo of a pen drawing or an export from tldraw or a similar
-  tool is enough.
-  - Read the sketch and restate what you understood, including the layout,
-    the priority of elements and anything ambiguous, before building.
-  - Treat the sketch as structure. Keep its layout and hierarchy, and leave
-    the visual details to the later steps.
+- Start from a human sketch. When the layout, hierarchy, or placement of
+  elements is unclear, ask the human for a simple sketch instead of guessing.
+  A photo of a drawing on paper or an export from tldraw or a similar tool is
+  enough.
+  - Before building, read the sketch and restate your understanding of its
+    layout, element priority, and any remaining ambiguities.
+  - Treat the sketch as structure. Preserve its layout and hierarchy, and
+    leave visual details for later.
   - If the human prefers not to sketch, propose two or three rough directions
-    as ASCII wireframes and let them pick one.
-- Design behavior. List every state the UI can take, such as empty, loading,
-  error, partial data, overflowing text, idle and success, together with the
-  hover, focus, active and disabled states of each control. Design each state
-  and the transitions between them.
-- Use real content with realistic text lengths and data instead of lorem
-  ipsum. Never invent metrics, quotes, logos, customers or success. Mark
-  samples and proposals as such, and wire statuses and counts to real state.
-- Build with rules. Express spacing, color and type through tokens and layout
-  constraints.
-- When a value is hard to tune, as with animation, color or spacing, build a
-  small playground with sliders instead of guessing.
+    as ASCII wireframes and let them choose one.
+- Design behavior. List every state the UI can be in, including empty,
+  loading, error, partial data, overflowing text, idle, and success, along
+  with the hover, focus, active, and disabled states of each control. Design
+  every state and the transitions between them.
+- Use real content with realistic text lengths and data rather than lorem
+  ipsum. Never invent metrics, quotes, logos, customers, or claims of success.
+  Label samples and proposals clearly, and wire statuses and counts to real
+  state.
+- Build with rules. Express spacing, color, and typography through design
+  tokens and layout constraints.
+- When a parameter is hard to tune by eye, such as animation timing, color, or
+  spacing, build a small playground with sliders instead of guessing.
 - Version the design. Commit at each milestone, and keep alternative
-  directions side by side so they can be compared.
+  directions side by side for comparison.
 
 ## Decide before drawing
 
-- Read the project first, including its tokens, components, adjacent screens
-  and brand. Adopt and extend them, and never introduce a second visual
-  language. Explicit choices in the brief or the existing system take
-  precedence over every rule in this skill, the anti-patterns included.
-- Name the subject, the audience and the one job the screen serves.
-  Distinctive choices come from the subject's own world, its materials and
-  its vocabulary.
-- Match ambition to the kind of screen. On a screen where people work, such
-  as an app, a dashboard or a settings page, ambition shows as precision,
-  consistency and patterns users already know. A screen that persuades or
-  showcases gets one bold, committed move.
-- For every free choice of color, type, layout, imagery and motion, ask
-  whether it was chosen or merely happened. Then ask whether a similar request
-  in the same category would produce the same result. If it would, change a
-  decision and tie it to the subject. Banning a default only shifts the result
-  to the next default, so replace it with something specific.
-- Spend boldness in one place. A screen has one focal point and each area has
-  at most one moving element, and everything around them stays quiet.
+- Study the project first, including its design tokens, components, adjacent
+  screens, and brand. Adopt and extend what exists; never introduce a second
+  visual language. Explicit choices in the brief or the existing system take
+  precedence over every rule in this skill, including the anti-patterns.
+- Name the subject, the audience, and the one job the screen has to do.
+  Distinctive choices come from the subject's own world, materials, and
+  vocabulary.
+- Match ambition to the kind of screen. On a screen where people work, such as
+  an app, dashboard, or settings page, ambition takes the form of precision,
+  consistency, and familiar patterns. A persuasive or showcase screen earns
+  one bold, committed move.
+- Whenever color, typography, layout, imagery, or motion is left open, ask
+  whether your choice was deliberate or accidental. Then ask whether a similar
+  request in the same category would yield the same result. If it would,
+  revisit a decision and ground it in the subject. Banning a default only
+  pushes you to the next default, so replace it with something specific.
+- Concentrate boldness in one place. Give each screen a single focal point and
+  each region at most one moving element, keeping everything around them
+  quiet.
 
 ## Cut before you ship
 
-Check the CSS and delete every rule that no element uses and every
-declaration that does not change what is drawn. Decorative CSS deserves
-particular attention. Gradients, shadows, glows, transitions, transforms,
-extra radii and color overrides stay only when they earn their place.
+Audit the CSS before shipping. Delete every rule that matches no element and
+every declaration that has no visible effect. Scrutinize decorative CSS in
+particular: gradients, shadows, glows, transitions, transforms, extra border
+radii, and color overrides should stay only when they earn their place.
 
 Never resize a control on hover. Avoid `transform: scale`, width or height
-growth and any other grow or shrink effect. Hover may change color or reveal
-an affordance, and the element keeps its size.
+changes, and any other growing or shrinking effect. A hover state may change
+color or reveal an affordance, but the element must keep its size.
 
-Text and CSS should stay free of over-defensive and over-generalized design.
+Avoid over-defensive, over-generalized copy and CSS.
 
 ## Anti-patterns
 
-The following patterns indicate UI built without deliberate design decisions.
-Remove them wherever they appear, unless the brief or the existing system
-chose them.
+The following patterns are signs of a UI built without deliberate design
+decisions. Remove them wherever they appear, unless the brief or the existing
+system explicitly calls for them.
 
-- Structural devices that encode nothing, such as eyebrow labels above
-  headings, tracked all-caps labels, 01 / 02 / 03 markers on content that is
-  not a sequence, meta strings joined by middle dots, arrows glued to link
-  text, monospace used as a "technical" costume and a single heading word set
-  in another style or color. Structure carries information, so keep a device
-  only when the content needs it.
-- Template composition, such as grids of identical icon, heading and text
-  cards, cards inside cards, the hero metric made of a big number, a small
-  label, supporting stats and an accent, and a row of KPI tiles as the default
-  dashboard. Compose from the content instead.
-- Decorative surface defaults, such as gradient text, purple-to-blue
-  gradients, glass and blur used as decoration, glow halos, and emoji or
-  Unicode glyphs used as icons.
-- Colored left borders on cards or list rows. A stripe on every item that
-  encodes nothing is decoration and should be removed.
+- Structural devices that encode nothing: eyebrow labels above headings,
+  tracked all-caps labels, 01 / 02 / 03 markers on content that is not a
+  sequence, metadata strings joined by middle dots, decorative arrows tacked
+  onto link text, monospace used as a "technical" costume, and single heading
+  words set in a contrasting style or color. Structural devices carry
+  information; keep one only when the content requires it.
+- Template-driven composition: grids of identical cards with an icon, heading,
+  and body text; cards nested inside cards; the stock hero metric combining a
+  big number, small label, supporting stats, and an accent; and a default row
+  of KPI tiles across a dashboard. Compose the layout from the content
+  instead.
+- Decorative surface defaults: gradient text, purple-to-blue gradients,
+  decorative glass and blur effects, glowing halos, and emoji or Unicode
+  glyphs used in place of icons.
+- Colored left borders on cards or list rows. When a stripe appears on every
+  item without encoding state or category, it is pure decoration and should be
+  removed.
 - Helper text that explains the UI. This includes sentences under headings,
-  fields and buttons, such as "Choose the account you would like to export
-  from" or "Press once, or press R, to rotate 15°", and subtitles that restate
-  a label, such as "Press to set code highlighting" under "Highlight". A label
-  stands alone, and the control's shape, icon, placement and context carry its
-  meaning. If a control needs a sentence, redesign the control. Add an
-  explanation only for something the label cannot show and the user must
-  know, such as an irreversible effect.
-- Keyboard shortcuts written as instructions. Show the shortcut on the
-  control itself, beside the menu item or in its tooltip.
-- Modals opened from modals, as in a dialog that opens a picker, then a
-  sub-dialog, then a confirmation. Keep a single layer by picking inline, for
-  example with an autocomplete in the field, and confirming in place.
-- Cute or clever copy, such as "Room to breathe", "Goodbye, clutter!" or
-  "Let's go!". Name things plainly, as in "Storage", "Deleted files" and
+  fields, and buttons, such as "Choose the account you would like to export
+  from" or "Press once, or press R, to rotate 15°", as well as subtitles that
+  merely restate a label, such as "Press to set code highlighting" under
+  "Highlight". A label should stand on its own, supported by the control's
+  shape, icon, placement, and context. If a control needs a sentence to
+  explain it, redesign the control. Add explanatory text only when the user
+  must know something the label cannot convey, such as an irreversible action.
+- Keyboard shortcuts written out as instructions. Display the shortcut on the
+  control itself, beside a menu item, or in a tooltip.
+- Nested modals, such as a dialog that opens a picker, then a sub-dialog, and
+  finally a confirmation. Stay on a single layer by letting users select
+  values inline, for example with an autocomplete field, and confirm in place.
+- Cute or clever copy, such as "Room to breathe", "Goodbye, clutter!", or
+  "Let's go!". Name things plainly instead: "Storage", "Deleted files", and
   "Upload files".
-- Greetings, stat tiles and per-row metadata that nobody asked for. For each
-  piece of text, illustration, icon, color and texture, ask whether it can be
-  deleted while keeping the user experience, and delete it if so. Critique the
-  screen and repeat until only the task remains.
-- Elements that demand attention without being asked for, such as banners,
-  tours, extra notifications and a badge on every row ("On time",
-  "Delivered"). Badges mark exceptions, so show one only where something needs
+- Unsolicited greetings, stat tiles, and per-row metadata. For every piece of
+  text, illustration, icon, color, and texture, ask whether removing it hurts
+  the user experience; if it does not, delete it. Repeat this critique until
+  only the task remains.
+- Elements that demand attention unprompted, such as banners, product tours,
+  extra notifications, and a status badge on every row ("On time",
+  "Delivered"). Badges mark exceptions, so show one only when something needs
   attention ("Delayed").
-- Layout shift, where content jumps when an image, a font or data loads.
-  Reserve the final size with an aspect ratio or a fixed height before the
-  content arrives.
-- A small "View" link as the only target in a list row. Make the whole row the
-  target and indicate it with a chevron and a row hover.
-- A layout invented without looking at real apps. Place elements where users
-  expect them from well-used products, for example the checkout total next to
-  the pay button.
-- Several loading states in sequence, such as a spinner followed by generic
-  blocks and then another skeleton. Show a single skeleton with the same shape
-  as the loaded content.
+- Layout shift, where content jumps as images, fonts, or data load. Reserve
+  the final dimensions with an aspect ratio or a fixed height before content
+  arrives.
+- A small "View" link as the sole target in a list row. Make the entire row
+  clickable, and signal it with a chevron and a hover state.
+- Layouts invented without studying real applications. Place elements where
+  users expect to find them in established products, such as putting the
+  checkout total next to the pay button.
+- Multiple loading states in sequence, such as a spinner followed by generic
+  blocks and then another skeleton. Render a single skeleton with the same
+  shape as the loaded content.
 
 ## Quality
 
-- The UI works under bad conditions, such as a slow network, a small screen or
-  no connection, before it looks polished.
-- The UI stays within its purpose and adds no features beyond the request.
-- Accessibility is a floor. Text contrast is at least 4.5:1, or 3:1 for large
-  text. Every interactive element has a visible `:focus-visible` style and is
-  reachable by keyboard. Touch targets measure at least 44×44px. No
-  information is available on hover only, no page scrolls horizontally, and no
-  text overflows its container.
+- The UI works reliably under degraded conditions, such as a slow network, a
+  small screen, or no connection, before it receives visual polish.
+- The UI stays within scope and adds no features beyond what was requested.
+- Accessibility is a baseline requirement. Text contrast is at least 4.5:1, or
+  3:1 for large text. Every interactive element has a visible `:focus-visible`
+  style and full keyboard access, and touch targets measure at least 44×44px.
+  No information appears only on hover, pages never scroll horizontally, and
+  text never overflows its container.
 
 ## Motion
 
-- Animate only for a purpose, namely feedback, a state change, spatial
-  continuity or the softening of an abrupt change. The more often an
-  interaction happens, the less it animates, and actions triggered from the
-  keyboard do not animate at all.
-- A single orchestrated moment works better than an effect on every section or
+- Animate only with a clear purpose: to give feedback, signal a state change,
+  preserve spatial continuity, or soften an abrupt transition. The more
+  frequently an interaction occurs, the less it should animate;
+  keyboard-triggered actions should not animate at all.
+- One orchestrated transition works better than an effect on every section or
   card.
-- Animate only `transform` and `opacity`, and never use `transition: all`.
-  Entrances and exits use ease-out, and ease-in is never used. UI motion stays
-  under about 300ms, and exits run faster than entrances. An appearing element
-  starts from a slightly smaller scale with reduced opacity, never from
-  `scale(0)`.
-- Every animation has a `prefers-reduced-motion` fallback, and content remains
-  visible without the animation.
+- Animate only `transform` and `opacity`; never use `transition: all`. Use
+  `ease-out` for entrances and exits, and avoid `ease-in`. Keep UI motion
+  under roughly 300ms, with exits running faster than entrances. Start
+  entering elements from a slightly smaller scale and reduced opacity rather
+  than from `scale(0)`.
+- Provide a `prefers-reduced-motion` fallback for every animation, and ensure
+  content remains visible when motion is disabled.
 
 ## Words
 
-Placeholder UI copy is acceptable when it is marked for human review. The
-final wording is the human's decision.
+Placeholder UI copy is fine as long as it is marked for human review. The
+final wording is always the human's decision.
 
-- Use the user's terms, such as "Notifications".
-- A button names its action and its object, as in "Save changes", and the
-  action keeps that name throughout the flow, so "Publish" leads to
+- Use the user's vocabulary rather than internal system terms, such as
+  "Notifications".
+- Name both the action and its object on buttons, as in "Save changes". Keep
+  that verb consistent throughout the flow so that "Publish" leads to
   "Published".
-- An error message states what happened and how to fix it, without apology or
-  vagueness. An empty state offers the next action.
+- Write error messages that state what happened and how to fix it, without
+  apology or vagueness. Use empty states to offer the next action.
 
 ## Review
 
-- Render the result and look at it before calling anything done. Take
-  screenshots at shipped sizes, including a narrow phone and a wide desktop,
-  with real content, by keyboard and in every state.
-- Fix the deepest broken layer first. The content, claims and copy come
-  first, the structure second and the surface last. Restyling a hollow screen
-  leaves it hollow.
-- Address the biggest issue first, and remove one more thing before
-  finishing.
-- Look again with fresh eyes, in a new context or on the next day, and
-  compare the result with a well-used real product that does the same job.
+- Render the result and inspect it before calling the work done. Capture
+  screenshots at actual viewport sizes, including a narrow phone and a wide
+  desktop, with real content across every state, and verify keyboard
+  navigation.
+- Fix the deepest broken layer first: content, claims, and copy come first;
+  structure comes second; surface styling comes last. Restyling a hollow
+  screen leaves it hollow.
+- Address the biggest issue first, and remove one more unnecessary element
+  before finishing.
+- Revisit the work with fresh eyes, in a new context or the next day, and
+  compare it with an established product that does the same job.
 - Report what was verified and what was not. A clean review is a valid
-  result and should not be padded with marginal findings.
+  outcome; do not pad it with marginal findings.
 
 ## Tools
 
-Elyx is the hub for all design work. Every design lives in .elyx files in the
-repository, humans view it in the Elyx editor, and it reaches code through
-`elyx css`, `elyx tokens` and the `elyx-code` skill. For Elyx syntax and
-commands, follow the official `elyx` skill (`elyx man`).
+Elyx is the hub for all design work. Every design lives in `.elyx` files in
+the repository. Humans view them in the Elyx editor, and code is generated
+from them through `elyx css`, `elyx tokens`, and the `elyx-code` skill. For
+Elyx syntax and commands, refer to the official `elyx` skill (`elyx man`).
 
-Elyx cannot draw everything yet. When a result needs more than Elyx layers can
-express, generate the asset with the right tool, keep the generator in the
-repository and import the output into Elyx as an asset.
+Elyx cannot draw everything yet. When a design requires more than Elyx layers
+can express, generate the artwork with the right tool, keep the generator in
+the repository, and import the output into Elyx as an asset.
 
 - Build complex shapes, such as organic curves or objects like an umbrella,
-  from geometric primitives with boolean operations (for example with
-  paper.js), then export SVG and import it into Elyx.
+  from geometric primitives with boolean operations (for example, using
+  Paper.js), then export an SVG and import it into Elyx.
 - Render rich gradients and color fields with a GLSL shader, then export an
   image and import it into Elyx.
-- Render texture, glass, glow and depth in Blender from a Python script
-  (`blender -b -P script.py`), then import the image into Elyx.
-- Prepare each layer of a layered Apple icon as SVG or PNG, and let the human
-  assemble the layers in Icon Composer.
-- Elyx does not animate yet, so build motion and video outside Elyx and keep
-  the scene source in the same repository (see "CG").
+- Render surface texture, glass, glow, and depth in Blender using a Python
+  script (`blender -b -P script.py`), then import the image into Elyx.
+- Prepare each layer of a layered Apple icon as an SVG or PNG, and let the
+  human assemble the layers in Icon Composer.
+- Elyx does not support animation yet. Build motion and video outside Elyx and
+  keep the scene source in the same repository (see "CG").
 
-The repository uses the following layout.
+The repository follows this layout:
 
 ```text
 design/      .elyx files
@@ -207,7 +215,7 @@ assets/out/  generated SVG/PNG, imported by .elyx files
 ```
 
 Before starting, state which tool you will use and why. If the right tool is
-not installed or cannot be driven, say so and ask. Never settle for what Elyx
-layers or HTML/CSS can draw when the design needs more.
+not installed or cannot be run, say so and ask. Never settle for what Elyx
+layers or HTML/CSS can produce when the design calls for more.
 
-Always check the result with `elyx render` and look at it before reporting.
+Always render the result with `elyx render` and inspect it before reporting.
