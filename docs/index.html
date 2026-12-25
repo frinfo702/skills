@@ -4,21 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Skills — frinfo702</title>
-<meta name="description" content="Agent skills for engineering, research and writing,.">
+<meta name="description" content="Agent skills for engineering, research, design and writing.">
 <style>
   :root {
     --bg: #f7f6f3;
     --surface: #fdfcfa;
     --text: #2b2a27;
-    --muted: #8a8780;
+    --muted: #6b6862;
     --faint: #bab7af;
     --line: #e8e6e0;
     --hover: #efede8;
-    --ring: rgba(43, 42, 39, 0.07);
-    --pill-edge: rgba(43, 42, 39, 0.16);
     --shadow: 0 1px 1px rgba(43,42,39,.03), 0 2px 6px rgba(43,42,39,.03), 0 12px 32px -12px rgba(43,42,39,.07);
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -29,8 +26,6 @@
       --faint: #57554f;
       --line: #2a2926;
       --hover: #22211f;
-      --ring: rgba(255, 255, 255, 0.08);
-      --pill-edge: rgba(255, 255, 255, 0.14);
       --shadow: 0 0 0 1px rgba(255,255,255,.04), 0 12px 32px -12px rgba(0,0,0,.6);
     }
   }
@@ -50,12 +45,9 @@
   a { color: inherit; }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
   code, .mono { font-family: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace; font-size: 13px; letter-spacing: 0; }
-  /* Keyboard focus without a frame: the focused control takes a quiet fill,
-     the same one hover uses, so Tab still shows where you are */
-  :focus-visible { outline: none; }
-  .row:focus-visible, .chip:focus-visible, .copy:focus-visible { background: var(--hover); }
-  .prompt:focus-visible, .seg button:focus-visible { background: var(--line); }
-  footer a:focus-visible { color: var(--text); text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .search:focus-within:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+  .search input:focus-visible { outline: none; }
 
   main { max-width: 600px; margin: 0 auto; padding: 96px 24px 120px; }
   section { margin-top: 72px; }
@@ -63,7 +55,6 @@
   h1 { font-size: 15px; }
   .label { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
   p { margin: 0; }
-  .muted { color: var(--muted); }
 
   /* ---------- header ---------- */
   .mark { display: block; width: 42px; height: 72px; margin-bottom: 24px; }
@@ -71,7 +62,7 @@
   .install {
     margin-top: 28px;
     display: flex; align-items: center; gap: 12px;
-    height: 44px; padding: 0 6px 0 16px;
+    height: 44px; padding: 0 0 0 16px;
     background: var(--surface); border-radius: 14px;
     box-shadow: var(--shadow);
     max-width: 100%;
@@ -82,48 +73,40 @@
 
   .copy {
     position: relative; flex-shrink: 0;
-    width: 32px; height: 32px; border-radius: 10px;
+    width: 44px; height: 44px; border-radius: 14px;
     display: grid; place-items: center; color: var(--muted);
     transition: background-color 160ms ease, color 160ms ease;
   }
-  .copy svg { grid-area: 1 / 1; transition: opacity 200ms ease, filter 200ms ease, transform 200ms var(--ease-out); }
-  .copy .i-check { opacity: 0; filter: blur(2px); transform: scale(0.8); }
+  .copy svg { grid-area: 1 / 1; transition: opacity 200ms ease-out, transform 200ms var(--ease-out); }
+  .copy .i-check { opacity: 0; transform: scale(0.8); }
   .copy.done { color: var(--text); }
-  .copy.done .i-copy { opacity: 0; filter: blur(2px); transform: scale(0.8); }
-  .copy.done .i-check { opacity: 1; filter: blur(0); transform: scale(1); }
+  .copy.done .i-copy { opacity: 0; transform: scale(0.8); }
+  .copy.done .i-check { opacity: 1; transform: none; }
 
   /* ---------- toolbar ---------- */
   .toolbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
-  .seg {
-    position: relative; display: flex; gap: 2px;
-    padding: 3px; border-radius: 12px; background: var(--hover);
-    overflow-x: auto; scrollbar-width: none;
-  }
-  .seg::-webkit-scrollbar { display: none; }
+  .seg { display: flex; flex-wrap: wrap; gap: 0 2px; margin: -6px 0; isolation: isolate; }
   .seg button {
-    position: relative; z-index: 1; flex-shrink: 0;
-    height: 30px; padding: 0 12px; border-radius: 9px;
+    position: relative; height: 44px; padding: 0 12px;
     font-size: 13px; color: var(--muted);
     transition: color 160ms ease;
   }
+  /* The fill is drawn at 32px; the button itself is a full 44px target. */
+  .seg button::before {
+    content: ""; position: absolute; inset: 6px 0; z-index: -1; border-radius: 10px;
+    transition: background-color 160ms ease;
+  }
+  @media (hover: hover) { .seg button:hover { color: var(--text); } }
   .seg button[aria-pressed="true"] { color: var(--text); }
-  /* Full-width layer clipped to the active tab: clip-path animates, width never does.
-     The drop-shadow sits on the wrapper so it follows the clipped shape. */
-  .seg .pill-wrap {
-    position: absolute; top: 3px; left: 0; height: 30px; pointer-events: none;
-    filter: drop-shadow(0 0 0.5px var(--pill-edge)) drop-shadow(0 1px 1px rgba(0,0,0,.06));
-  }
-  .seg .pill {
-    display: block; width: 100%; height: 100%; background: var(--surface);
-    transition: clip-path 280ms var(--ease-out);
-  }
-  .seg.no-anim .pill { transition: none; }
+  .seg button[aria-pressed="true"]::before { background: var(--hover); }
+  .seg button:focus-visible { outline: none; }
+  .seg button:focus-visible::before { box-shadow: 0 0 0 2px var(--text); }
 
   .search {
     display: flex; align-items: center; gap: 8px;
-    height: 38px; padding: 0 12px; border-radius: 12px;
+    height: 44px; padding: 0 12px; border-radius: 12px;
     box-shadow: inset 0 0 0 1px var(--line);
-    color: var(--faint);
+    color: var(--muted);
     transition: box-shadow 160ms ease;
   }
   .search:focus-within { box-shadow: inset 0 0 0 1px var(--faint); }
@@ -132,7 +115,7 @@
     font: inherit; font-size: 16px; color: var(--text);
   }
   @media (min-width: 640px) { .search input { font-size: 14px; } }
-  .search input::placeholder { color: var(--faint); }
+  .search input::placeholder { color: var(--muted); }
 
   /* ---------- list ---------- */
   .list { list-style: none; margin: 0 -12px; padding: 0; }
@@ -150,25 +133,29 @@
   .summary { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .chev { color: var(--faint); transition: transform 260ms var(--ease-out), color 160ms ease; }
   .item.open .chev { transform: rotate(90deg); color: var(--text); }
-  @media (max-width: 520px) { .summary { display: none; } }
+  @media (max-width: 520px) {
+    .row-text { flex-direction: column; gap: 2px; }
+    .summary { white-space: normal; }
+  }
 
   .panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 260ms var(--ease-out); }
   .item.open .panel { grid-template-rows: 1fr; }
   .panel-inner { overflow: hidden; min-height: 0; }
   .panel-body {
     padding: 0 12px 18px;
-    opacity: 0; transform: translateY(-4px); filter: blur(2px);
-    transition: opacity 180ms ease, transform 260ms var(--ease-out), filter 180ms ease;
+    opacity: 0; transform: translateY(-4px);
+    transition: opacity 180ms ease-out, transform 260ms var(--ease-out);
   }
-  .item.open .panel-body { opacity: 1; transform: none; filter: none; transition-delay: 40ms; }
+  .item.open .panel-body { opacity: 1; transform: none; transition-delay: 40ms; }
   .panel-body > p { max-width: 460px; }
   .sub { font-size: 12px; color: var(--muted); margin: 18px 0 8px; }
+  .prompts + .sub { margin-bottom: 0; }
 
   .prompts { display: flex; flex-direction: column; gap: 6px; }
   .prompt {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     width: 100%; text-align: left;
-    padding: 9px 10px 9px 12px; border-radius: 10px;
+    min-height: 44px; padding: 10px 10px 10px 12px; border-radius: 10px;
     background: var(--hover);
     transition: background-color 160ms ease;
   }
@@ -179,14 +166,21 @@
   .prompt .copy { width: 24px; height: 24px; border-radius: 7px; }
   @media (hover: hover) { .prompt:hover .copy { color: var(--text); } }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0 6px; }
   .chip {
-    display: inline-flex; align-items: center;
-    height: 28px; padding: 0 10px; border-radius: 99px;
-    font-size: 13px; box-shadow: inset 0 0 0 1px var(--line);
+    position: relative; display: inline-flex; align-items: center;
+    height: 44px; padding: 0 10px;
+    font-size: 13px;
+  }
+  /* The ring is drawn at 28px; the button itself is a full 44px target. */
+  .chip::before {
+    content: ""; position: absolute; inset: 8px 0; border-radius: 99px;
+    box-shadow: inset 0 0 0 1px var(--line);
     transition: box-shadow 160ms ease;
   }
-  @media (hover: hover) { .chip:hover { box-shadow: inset 0 0 0 1px var(--faint); } }
+  @media (hover: hover) { .chip:hover::before { box-shadow: inset 0 0 0 1px var(--faint); } }
+  .chip:focus-visible { outline: none; }
+  .chip:focus-visible::before { box-shadow: 0 0 0 2px var(--text); }
 
   .empty { padding: 28px 12px; color: var(--muted); }
 
@@ -195,16 +189,16 @@
   .flow { padding: 16px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
   .flow h3 { font-size: 15px; }
   .flow > p { color: var(--muted); margin-top: 2px; }
-  .path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; }
+  .path { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin-top: 6px; }
   .arrow { color: var(--faint); font-size: 13px; }
 
   footer { margin-top: 96px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; }
-  footer a { text-decoration: none; transition: color 160ms ease; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; text-decoration: none; transition: color 160ms ease; }
   @media (hover: hover) { footer a:hover { color: var(--text); } }
 
   /* ---------- entrance (first load only) ---------- */
   .rise { animation: rise 400ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
-  @keyframes rise { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition-property: opacity, background-color, color, box-shadow !important; }
@@ -217,7 +211,7 @@
   <header class="intro">
     <img class="mark rise" src="knight.png" alt="" width="42" height="72">
     <h1 class="rise" style="--d:40ms">Skills</h1>
-    <p class="rise" style="--d:90ms"><span id="count">Fifteen</span> agent skills for engineering, research and writing. Install once, then ask in plain words. The agent picks the right one.</p>
+    <p class="rise" style="--d:90ms"><span id="count">Fifteen</span> agent skills for engineering, research, design and writing. Install once, then ask in plain words. The agent picks the right one.</p>
     <div class="install rise" style="--d:150ms">
       <code><span class="p">$ </span>npx skills@latest add frinfo702/skills</code>
       <button class="copy" data-copy="npx skills@latest add frinfo702/skills" aria-label="Copy install command">
@@ -230,9 +224,7 @@
   <section aria-labelledby="skills-h">
     <h2 class="label" id="skills-h">Skills</h2>
     <div class="toolbar">
-      <div class="seg" role="group" aria-label="Filter by group" id="seg">
-        <span class="pill-wrap" aria-hidden="true"><span class="pill"></span></span>
-      </div>
+      <div class="seg" role="group" aria-label="Filter by group" id="seg"></div>
       <label class="search">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Search skills or prompts" autocomplete="off" spellcheck="false" aria-label="Search skills">
@@ -303,8 +295,8 @@ const SKILLS = [
     prompts: ["help me think through this proof", "don’t just give me the answer"], pairs: ["teachme"] },
 
   { name: "design", group: "visual",
-    summary: "Anything, to Alasdair Monk’s bar",
-    body: "Web UI, landing pages, native apps, TUIs and their copy. Design in the medium, sweat feel and motion, remove before adding, and inherit the user’s setup.",
+    summary: "Sketch first, every state designed",
+    body: "Screens, components, icons and illustrations. Start from a sketch, design every state, build with tokens, cut what does not earn its place, and keep the designs in Elyx. Paper figures and charts go to figures.",
     prompts: ["polish this settings screen", "make a landing page for this tool"], pairs: ["figures", "invoke-ghost"] },
   { name: "figures", group: "visual",
     summary: "One claim per figure",
@@ -392,19 +384,11 @@ $("#list").addEventListener("click", e => {
 
 // ---------- filter ----------
 const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-const seg = $("#seg"), pill = $(".pill", seg), pillWrap = $(".pill-wrap", seg), q = $("#q");
+const seg = $("#seg"), q = $("#q");
 let group = "all";
 seg.insertAdjacentHTML("beforeend",
   [["all", "All"], ...Object.entries(GROUPS).map(([k, g]) => [k, g.label])]
     .map(([k, l]) => `<button data-group="${k}" aria-pressed="${k === "all"}">${l}</button>`).join(""));
-
-function movePill() {
-  const b = $(`button[data-group="${group}"]`, seg);
-  const last = seg.lastElementChild;
-  const w = last.offsetLeft + last.offsetWidth + 3;
-  pillWrap.style.width = w + "px";
-  pill.style.clipPath = `inset(0 ${w - b.offsetLeft - b.offsetWidth}px 0 ${b.offsetLeft}px round 9px)`;
-}
 
 function applyFilter() {
   const term = q.value.trim().toLowerCase();
@@ -423,17 +407,10 @@ seg.addEventListener("click", e => {
   if (!b) return;
   group = b.dataset.group;
   seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  movePill();
-  b.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduceMotion() ? "auto" : "smooth" });
   applyFilter();
 });
 q.addEventListener("input", applyFilter);
 
-seg.classList.add("no-anim");
-movePill();
-requestAnimationFrame(() => requestAnimationFrame(() => seg.classList.remove("no-anim")));
-addEventListener("resize", movePill);
-document.fonts?.ready.then(movePill);
 
 addEventListener("keydown", e => {
   if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
@@ -458,7 +435,7 @@ function go(name, fromChip = true) {
   if (item.hidden) {
     group = "all"; q.value = "";
     seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.group === "all"));
-    movePill(); applyFilter();
+    applyFilter();
   }
   setOpen(item, true);
   history.replaceState(null, "", "#" + name);
