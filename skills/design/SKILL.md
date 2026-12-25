@@ -16,10 +16,11 @@ description: >-
     element priority, and any remaining ambiguities before building.
   - Treat the sketch as structure. Preserve its layout and hierarchy, and
     leave visual details for later.
-- Design behavior. List every state the UI can be in, including empty,
-  loading, error, partial data, overflowing text, idle, and success, along
-  with the hover, focus, active, and disabled states of each control. Design
-  every state and the transitions between them.
+- Design behavior. List every state the UI can be in (empty, loading, error,
+  partial data, overflowing text, idle, and success) along with the hover,
+  focus, active, and disabled states of each control. Design every state and
+  the transitions between them, and render a single loading skeleton matching
+  the loaded layout instead of chaining spinners and generic blocks.
 - Use real content with realistic text lengths and data rather than lorem
   ipsum. Never invent metrics, quotes, logos, customers, or claims of success.
   Label samples and proposals clearly, and wire statuses and counts to real
@@ -82,77 +83,44 @@ Apply these defaults when the existing system or brief does not specify them:
   relying on placeholders, and guard destructive actions with confirmation or
   undo. Use a single consistent icon set with matching sizes and stroke widths.
 
-## Cut before you ship
-
-Audit the CSS before shipping. Delete every rule that matches no element and
-every declaration that has no visible effect. Scrutinize decorative CSS in
-particular: gradients, shadows, glows, transitions, transforms, extra border
-radii, and color overrides should stay only when they earn their place.
-
-Never resize a control on hover. Avoid `transform: scale`, width or height
-changes, and any other growing or shrinking effect. A hover state may change
-color or reveal an affordance, but the element must keep its size.
-
-Avoid over-defensive, over-generalized copy and CSS.
-
-## Anti-patterns
+## Anti-patterns and cuts
 
 The following patterns are signs of a UI built without deliberate design
 decisions. Remove them wherever they appear, unless the brief or the existing
 system explicitly calls for them.
 
 - Structural devices that encode nothing: eyebrow labels above headings,
-  tracked all-caps labels, 01 / 02 / 03 markers on content that is not a
-  sequence, metadata strings joined by middle dots, decorative arrows tacked
-  onto link text, monospace used as a "technical" costume, and single heading
-  words set in a contrasting style or color. Structural devices carry
-  information; keep one only when the content requires it.
-- Template-driven composition: grids of identical cards with an icon, heading,
-  and body text; cards nested inside cards; the stock hero metric combining a
-  big number, small label, supporting stats, and an accent; and a default row
-  of KPI tiles across a dashboard. Compose the layout from the content
-  instead.
+  tracked all-caps labels, 01 / 02 / 03 markers on non-sequential content,
+  middle-dot-joined metadata, decorative arrows on link text, monospace used as
+  a "technical" costume, single heading words in a contrasting color, and
+  colored left borders repeated on every card or row without encoding state.
+- Template-driven composition: grids of identical icon-heading-body cards,
+  cards nested inside cards, stock hero metric blocks, and default rows of KPI
+  tiles. Compose the layout from the content instead.
 - Decorative surface defaults: gradient text, purple-to-blue gradients,
   decorative glass and blur effects, glowing halos, and emoji or Unicode
   glyphs used in place of icons.
-- Colored left borders on cards or list rows. When a stripe appears on every
-  item without encoding state or category, it is pure decoration and should be
-  removed.
-- Helper text that explains the UI. This includes sentences under headings,
-  fields, and buttons, such as "Choose the account you would like to export
-  from" or "Press once, or press R, to rotate 15°", as well as subtitles that
-  merely restate a label, such as "Press to set code highlighting" under
-  "Highlight". A label should stand on its own, supported by the control's
-  shape, icon, placement, and context. If a control needs a sentence to
-  explain it, redesign the control. Add explanatory text only when the user
-  must know something the label cannot convey, such as an irreversible action.
-- Keyboard shortcuts written out as instructions. Display the shortcut on the
-  control itself, beside a menu item, or in a tooltip.
-- Nested modals, such as a dialog that opens a picker, then a sub-dialog, and
-  finally a confirmation. Stay on a single layer by letting users select
-  values inline, for example with an autocomplete field, and confirm in place.
-- Cute or clever copy, such as "Room to breathe", "Goodbye, clutter!", or
-  "Let's go!". Name things plainly instead: "Storage", "Deleted files", and
-  "Upload files".
-- Unsolicited greetings, stat tiles, and per-row metadata. For every piece of
-  text, illustration, icon, color, and texture, ask whether removing it hurts
-  the user experience; if it does not, delete it. Repeat this critique until
-  only the task remains.
-- Elements that demand attention unprompted, such as banners, product tours,
-  extra notifications, and a status badge on every row ("On time",
-  "Delivered"). Badges mark exceptions, so show one only when something needs
-  attention ("Delayed").
-- Layout shift, where content jumps as images, fonts, or data load. Reserve
-  the final dimensions with an aspect ratio or a fixed height before content
-  arrives.
-- A small "View" link as the sole target in a list row. Make the entire row
-  clickable, and signal it with a chevron and a hover state.
-- Layouts invented without studying real applications. Place elements where
-  users expect to find them in established products, such as putting the
-  checkout total next to the pay button.
-- Multiple loading states in sequence, such as a spinner followed by generic
-  blocks and then another skeleton. Render a single skeleton with the same
-  shape as the loaded content.
+- Explanatory clutter: helper sentences under headings, fields, or buttons
+  that merely restate a label, and keyboard shortcuts written out as prose
+  instead of shown on the control, beside a menu item, or in a tooltip. If a
+  control needs a sentence to explain it, redesign the control; keep
+  explanatory text only for information the label cannot convey, such as an
+  irreversible action.
+- Unsolicited noise: greetings, decorative stat tiles, unrequested banners or
+  product tours, and status badges on normal rows ("On time", "Delivered").
+  Reserve badges for exceptions that need attention ("Delayed").
+- Interaction and layout traps: nested modals (keep selection and confirmation
+  inline on a single layer), cute or clever copy ("Let's go!", "Goodbye,
+  clutter!"), layout shift when media or fonts load (reserve final dimensions),
+  tiny "View" links instead of making the whole row clickable with a chevron
+  and hover state, and layouts invented without studying established products
+  that do the same job.
+
+Before shipping, remove every element, illustration, icon, or line of copy
+whose removal does not hurt the user experience. When working in CSS, delete
+unused rules and ineffective declarations, and keep gradients, shadows, glows,
+transitions, transforms, extra border radii, and color overrides only when they
+earn their place. Avoid over-defensive, over-generalized copy and CSS.
 
 ## Quality
 
@@ -173,6 +141,9 @@ system explicitly calls for them.
   keyboard-triggered actions should not animate at all.
 - One orchestrated transition works better than an effect on every section or
   card.
+- Never resize a control on hover (avoid `transform: scale`, width, or height
+  changes on hover); change color or reveal an affordance while keeping its
+  size fixed.
 - Animate only `transform` and `opacity`; never use `transition: all`. Use
   `ease-out` for entrances and exits, and avoid `ease-in`. Keep UI motion
   under roughly 300ms, with exits running faster than entrances. Start
