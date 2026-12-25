@@ -8,16 +8,14 @@ description: >-
 
 # design
 
-- Start from a human sketch. When the layout, hierarchy, or placement of
-  elements is unclear, ask the human for a simple sketch instead of guessing.
-  A photo of a drawing on paper or an export from tldraw or a similar tool is
-  enough.
-  - Before building, read the sketch and restate your understanding of its
-    layout, element priority, and any remaining ambiguities.
+- Align on structure before building. When layout, hierarchy, or placement is
+  unclear, do not guess: ask the human for a simple sketch (a photo of a paper
+  drawing or an export from tldraw) or propose two or three rough ASCII
+  wireframes and let them choose one.
+  - When working from a sketch, restate your understanding of its layout,
+    element priority, and any remaining ambiguities before building.
   - Treat the sketch as structure. Preserve its layout and hierarchy, and
     leave visual details for later.
-  - If the human prefers not to sketch, propose two or three rough directions
-    as ASCII wireframes and let them choose one.
 - Design behavior. List every state the UI can be in, including empty,
   loading, error, partial data, overflowing text, idle, and success, along
   with the hover, focus, active, and disabled states of each control. Design
@@ -28,9 +26,9 @@ description: >-
   state.
 - Build with rules. Express spacing, color, and typography through design
   tokens and layout constraints.
-- When a parameter is hard to tune by eye, such as animation timing, color, or
-  spacing, build a small playground with sliders instead of guessing.
-- Version the design. Commit at each milestone, and keep alternative
+- When exploratory design calls for tuning tricky parameters (such as animation
+  timing, color, or spacing), build a small playground with sliders instead of
+  guessing. During exploratory work, commit at milestones and keep alternative
   directions side by side for comparison.
 
 ## Decide before drawing
@@ -39,21 +37,50 @@ description: >-
   screens, and brand. Adopt and extend what exists; never introduce a second
   visual language. Explicit choices in the brief or the existing system take
   precedence over every rule in this skill, including the anti-patterns.
-- Name the subject, the audience, and the one job the screen has to do.
-  Distinctive choices come from the subject's own world, materials, and
+- Name the subject, the audience, and the one job the screen or asset has to
+  do. Distinctive choices come from the subject's own world, materials, and
   vocabulary.
+- Before building, write down the visual direction in a few lines: palette
+  roles, typography, surface and border strategy, density, and the single focal
+  point.
 - Match ambition to the kind of screen. On a screen where people work, such as
   an app, dashboard, or settings page, ambition takes the form of precision,
   consistency, and familiar patterns. A persuasive or showcase screen earns
   one bold, committed move.
 - Whenever color, typography, layout, imagery, or motion is left open, ask
-  whether your choice was deliberate or accidental. Then ask whether a similar
+  whether your choice was deliberate or accidental, and whether a similar
   request in the same category would yield the same result. If it would,
   revisit a decision and ground it in the subject. Banning a default only
   pushes you to the next default, so replace it with something specific.
 - Concentrate boldness in one place. Give each screen a single focal point and
   each region at most one moving element, keeping everything around them
   quiet.
+
+## Visual foundations
+
+Apply these defaults when the existing system or brief does not specify them:
+
+- **Color**: Build around a neutral palette with one accent color and semantic
+  status colors. Avoid pure `#000000` and `#ffffff` for large surfaces and body
+  text; create depth with subtle surface tones and 1px borders. Never rely on
+  color alone to communicate state. Compose dark mode deliberately with lower
+  saturation and surface or border separation rather than inverting light
+  colors.
+- **Typography**: Stick to one or two font families. Build clear hierarchy
+  through size, weight, and tone: tighten line-height on large headings
+  (roughly 1.1–1.25) and keep body text comfortable (line-height roughly
+  1.4–1.6, line length 45–75 characters). Use `tabular-nums` for numbers in
+  tables, prices, and counters, and reserve underlines for links.
+- **Spacing and grouping**: Use a consistent spacing scale (such as 4px or 8px
+  increments) and apply proximity so space inside a group is smaller than space
+  between groups. Separate sections with whitespace, subtle surface shifts, or
+  hairline borders instead of wrapping every group in a card.
+- **Action hierarchy**: Give each screen or distinct region at most one primary
+  action, and clearly separate primary, secondary, quiet, and destructive
+  controls by visual weight.
+- **Forms and icons**: Keep form labels visible outside inputs rather than
+  relying on placeholders, and guard destructive actions with confirmation or
+  undo. Use a single consistent icon set with matching sizes and stroke widths.
 
 ## Cut before you ship
 
