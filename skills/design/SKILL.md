@@ -46,6 +46,32 @@ affordance, but the element keeps its size.
 
 We want to avoid over-defensive and over-generalized design from the perspective of text, CSS.
 
+## Anti-patterns
+
+Signs of generated, unconsidered UI. Fix each one on sight.
+
+- Colored left borders on cards or list rows. A stripe per item that encodes
+  nothing is decoration; drop it.
+- Helper text under every heading, field and button ("Choose the account you
+  would like to export from"). Keep the labels, delete the sentences.
+- Modals opened from modals (dialog → picker → sub-dialog → confirm). Keep one
+  layer: pick inline (e.g. an autocomplete in the field) and confirm in place.
+- Cute or clever copy ("Room to breathe", "Goodbye, clutter!", "Let's go!").
+  Name things plainly: "Storage", "Deleted files", "Upload files".
+- Greetings, stat tiles and per-row metadata nobody asked for. Critique the
+  screen, then delete again until only the task remains.
+- A badge on every row ("On time", "Delivered"). Badges mark exceptions;
+  show one only where something needs attention ("Delayed").
+- Layout shift: content that jumps when an image, font or data loads. Reserve
+  the final size (aspect ratio, fixed height) before the content arrives.
+- A small "View" link as the only target in a list row. Make the whole row the
+  target and show it with a chevron and a row hover.
+- Inventing a layout instead of checking real apps. Put things where users
+  expect them from well-used products (e.g. the checkout total next to the
+  pay button).
+- Several loading states in a row (spinner, then generic blocks, then another
+  skeleton). Show one skeleton with the same shape as the loaded content.
+
 ## Quality
 
 - It works under bad conditions (slow network, small screens, offline) before
