@@ -185,37 +185,41 @@ final wording is always the human's decision.
 
 ## Tools
 
-Elyx is the hub for all design work. Every design lives in `.elyx` files in
-the repository. Humans view them in the Elyx editor, and code is generated
-from them through `elyx css`, `elyx tokens`, and the `elyx-code` skill. For
-Elyx syntax and commands, refer to the official `elyx` skill (`elyx man`).
+Before starting, state which tool you will use and why. If the right tool is
+not installed or cannot be run, say so and ask. Never settle for what Elyx
+layers or HTML/CSS can produce when the design calls for more.
 
-Elyx cannot draw everything yet. When a design requires more than Elyx layers
-can express, generate the artwork with the right tool, keep the generator in
-the repository, and import the output into Elyx as an asset.
+- **Existing app or web codebase**: When editing an existing product directly,
+  work in that codebase's stack and design tokens, and inspect the rendered
+  output in the running app or browser.
+- **Standalone design work**: When creating standalone design files (such as
+  under `design/`, or designing screens, icons, or assets outside an app
+  codebase), Elyx is the hub. Designs live in `.elyx` files in the repository,
+  are viewed in the Elyx editor, reach code through `elyx css`, `elyx tokens`,
+  and the `elyx-code` skill (refer to the official `elyx` skill and `elyx man`
+  for syntax), and are inspected with `elyx render`.
+
+When a design requires more than Elyx layers or HTML/CSS can express, generate
+the artwork with the right tool, keep the generator in the repository, and
+import the output into Elyx (or the target project) as an asset:
 
 - Build complex shapes, such as organic curves or objects like an umbrella,
   from geometric primitives with boolean operations (for example, using
-  Paper.js), then export an SVG and import it into Elyx.
+  Paper.js), then export an SVG.
 - Render rich gradients and color fields with a GLSL shader, then export an
-  image and import it into Elyx.
+  image.
 - Render surface texture, glass, glow, and depth in Blender using a Python
-  script (`blender -b -P script.py`), then import the image into Elyx.
-- Prepare each layer of a layered Apple icon as an SVG or PNG, and let the
-  human assemble the layers in Icon Composer.
+  script (`blender -b -P script.py`), then export the image.
+- Prepare each layer of a layered Apple icon as an SVG or PNG so the human can
+  assemble the layers in Icon Composer.
 - Elyx does not support animation yet. Build motion and video outside Elyx and
-  keep the scene source in the same repository (see "CG").
+  keep the scene source in the same repository (see
+  [references/cg.md](references/cg.md)).
 
-The repository follows this layout:
+Standalone design repositories follow this layout:
 
 ```text
 design/      .elyx files
 assets/src/  generators (scripts, shaders, .blend files)
 assets/out/  generated SVG/PNG, imported by .elyx files
 ```
-
-Before starting, state which tool you will use and why. If the right tool is
-not installed or cannot be run, say so and ask. Never settle for what Elyx
-layers or HTML/CSS can produce when the design calls for more.
-
-Always render the result with `elyx render` and inspect it before reporting.
