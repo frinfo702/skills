@@ -1,6 +1,6 @@
-# PaperVizAgent Pipeline Roles (Fletcher + CeTZ Edition)
+# Pipeline roles (Fletcher + CeTZ)
 
-This reference adapts Google Research's PaperVizAgent (PaperBanana) multi-agent roles to synthesize **Typst + Fletcher and/or CeTZ vector illustrations** instead of Gemini Nano Banana raster images.
+This reference adapts Google Research's PaperVizAgent (PaperBanana) multi-agent roles to synthesize **Typst + Fletcher and/or CeTZ vector illustrations**.
 
 ---
 

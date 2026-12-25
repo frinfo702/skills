@@ -1,12 +1,7 @@
 ---
 name: make-clear-linear-task
 description: >-
-  Write or rewrite a Linear issue so a teammate understands it in ten seconds,
-  using the short, fixed-field templates that well-run OSS projects (uv,
-  Ghostty, vLLM) use for bugs, features, and RFCs. Use whenever creating a
-  Linear issue, filing a ticket or task, splitting work into issues, or when
-  the user says an issue is hard to read, too long, or "AI-written" and wants
-  it cleaned up, even if they don't mention templates.
+  Writes Linear issues that a teammate understands in ten seconds, using short fixed templates. Use when creating or rewriting an issue or ticket, or splitting work into issues.
 ---
 
 # Make a Clear Linear Task

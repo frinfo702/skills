@@ -1,7 +1,7 @@
 ---
 name: slides
 description: >-
-  Plan, build and review slide decks for research and development talks: lab seminars, conference talks, paper reading sessions, progress reports, and design or PR walkthroughs. Covers the storyline, a noun-phrase title and a one-line lead per slide, how to write slide text, the evidence on each slide, where numbers and explanations go, text sizes, and assembling the deck in Typst. Use together with the figures skill (what each figure shows) and the typst skill (drawing it). Trigger even when the skill is not named, e.g. "スライド作って", "発表資料", "ゼミ発表", "輪読の資料", "進捗報告のスライド", "学会発表", "このスライドどう？", "/slides".
+  Plans, builds and reviews slide decks for research and development talks. Use for seminar, conference, paper reading or progress slides (「スライド作って」「発表資料」).
 ---
 
 # slides

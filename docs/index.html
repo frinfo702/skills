@@ -217,7 +217,7 @@
   <header class="intro">
     <img class="mark rise" src="knight.png" alt="" width="42" height="72">
     <h1 class="rise" style="--d:40ms">Skills</h1>
-    <p class="rise" style="--d:90ms"><span id="count">Eighteen</span> agent skills for engineering, research and writing. Install once, then ask in plain words. The agent picks the right one.</p>
+    <p class="rise" style="--d:90ms"><span id="count">Fifteen</span> agent skills for engineering, research and writing. Install once, then ask in plain words. The agent picks the right one.</p>
     <div class="install rise" style="--d:150ms">
       <code><span class="p">$ </span>npx skills@latest add frinfo702/skills</code>
       <button class="copy" data-copy="npx skills@latest add frinfo702/skills" aria-label="Copy install command">
@@ -269,25 +269,17 @@ const GROUPS = {
 // Summaries are paraphrased from each skills/<name>/SKILL.md.
 const SKILLS = [
   { name: "review-diff", group: "eng",
-    summary: "Quick check after every task",
-    body: "A fast surface review of the change one task just made: missing tests, names, error handling, null vs. empty, leftovers. It reports and never fixes.",
-    prompts: ["check what you just did", "/review-diff"], pairs: ["audit-push", "rule-of-one"] },
-  { name: "audit-push", group: "eng",
-    summary: "Deep review before git push",
-    body: "Works out how the change behaves, traces the logic, checks the real specs of the APIs it touches, audits security and feature gates, then ends with a push or fix-first verdict.",
-    prompts: ["ready to push?", "audit this before I push"], pairs: ["review-diff", "eng-practices"] },
-  { name: "rule-of-one", group: "eng",
-    summary: "One request, one change",
-    body: "Do exactly what was asked. A side issue spotted along the way gets one line and a ticket, not a “while I’m at it” edit.",
-    prompts: ["fix the login redirect, and only that", "/rule-of-one"], pairs: ["make-clear-linear-task", "review-diff"] },
+    summary: "One request, then two reviews",
+    body: "Do exactly what was asked and file side issues. A fast check after every task, and a deep review before git push that ends with a push or fix-first verdict. It reports and never fixes.",
+    prompts: ["check what you just did", "ready to push?", "fix the login redirect, and only that"], pairs: ["eng-practices", "make-clear-linear-task"] },
   { name: "eng-practices", group: "eng",
     summary: "Google’s code review guide",
     body: "Both sides of a review: what to look for, how to word comments, writing PR and commit descriptions, splitting changes that are too big, and handling pushback.",
-    prompts: ["review this PR", "write the PR description", "is this PR too big?"], pairs: ["audit-push"] },
+    prompts: ["review this PR", "write the PR description", "is this PR too big?"], pairs: ["review-diff"] },
   { name: "make-clear-linear-task", group: "eng",
     summary: "Issues readable in ten seconds",
     body: "Writes Linear issues with the short, fixed-field templates uv, Ghostty and vLLM use. Problem before solution, and agent detail tucked into a collapsed section.",
-    prompts: ["file a ticket for this bug", "this issue reads AI-written, clean it up"], pairs: ["rule-of-one"] },
+    prompts: ["file a ticket for this bug", "this issue reads AI-written, clean it up"], pairs: ["review-diff"] },
   { name: "teachme", group: "eng",
     summary: "A mentor for when you’re stuck",
     body: "Reads your other Rex panes in the same tab, with credentials masked, and helps like a pair programmer sitting next to you.",
@@ -295,7 +287,7 @@ const SKILLS = [
   { name: "invoke-bot", group: "eng",
     summary: "Delegate a whole job",
     body: "Hands concrete work to subagents, checks what comes back, and returns the finished deliverables with a short summary. Consequential actions wait for your review.",
-    prompts: ["take this task end to end", "/invoke-bot"], pairs: ["audit-push"] },
+    prompts: ["take this task end to end", "/invoke-bot"], pairs: ["review-diff"] },
 
   { name: "ml-research-practices", group: "research",
     summary: "The floor for empirical ML",
@@ -316,20 +308,16 @@ const SKILLS = [
     prompts: ["polish this settings screen", "make a landing page for this tool"], pairs: ["figures", "invoke-ghost"] },
   { name: "figures", group: "visual",
     summary: "One claim per figure",
-    body: "Rules for papers, design docs, benchmarks and blog posts. No title, caption or claim inside the image. All figure text in English. Drawn with Typst.",
-    prompts: ["help me make Figure 1", "make this latency plot clearer"], pairs: ["typst", "slides"] },
+    body: "Rules for papers, design docs, benchmarks and blog posts. No title, caption or claim inside the image. All figure text in English. Drafted with image generation when available, redrawn in Typst.",
+    prompts: ["help me make Figure 1", "draw a method overview", "make this latency plot clearer"], pairs: ["typst", "slides"] },
   { name: "typst", group: "visual",
     summary: "Typst that compiles",
     body: "Modes, set and show rules, context, and which package fits each job (fletcher, cetz, cetz-plot), plus exporting to PDF, SVG or PNG.",
-    prompts: ["draw an architecture diagram in Typst", "fix this Typst error"], pairs: ["figures", "papervizagent"] },
+    prompts: ["draw an architecture diagram in Typst", "fix this Typst error"], pairs: ["figures", "slides"] },
   { name: "slides", group: "visual",
     summary: "Decks for research talks",
     body: "Seminars, conference talks and progress reports. A noun-phrase title and a one-line lead per slide, the evidence on screen, assembled in Typst.",
     prompts: ["make slides for my lab seminar", "how does this slide read?"], pairs: ["figures", "typst"] },
-  { name: "papervizagent", group: "visual",
-    summary: "Method diagrams as vectors",
-    body: "The PaperVizAgent pipeline with Typst in place of raster images: planner, stylist, vector visualizer, then a critique-and-patch loop.",
-    prompts: ["turn this method section into a figure", "polish this sketch into a camera-ready figure"], pairs: ["typst", "figures"] },
 
   { name: "mitigate-prose-density", group: "writing",
     summary: "Japanese prose that reads easily",
@@ -347,12 +335,12 @@ const SKILLS = [
 ];
 
 const FLOWS = [
-  { title: "Ship a change", text: "Stay on the one task, check it when it’s done, audit before it leaves your machine.",
-    path: ["rule-of-one", "review-diff", "audit-push", "eng-practices"] },
+  { title: "Ship a change", text: "Stay on the one task, check it when it’s done, review deeply before it leaves your machine.",
+    path: ["review-diff", "eng-practices"] },
   { title: "Run an experiment", text: "Set up a fair comparison, tune it honestly, then show the result.",
     path: ["ml-research-practices", "hyperparameter-tuning", "figures", "slides"] },
-  { title: "Draw a figure", text: "Decide what it should say, then draw it. Method diagrams can take the automated route.",
-    path: ["figures", "typst", "papervizagent"] },
+  { title: "Draw a figure", text: "Decide what it should say, then draw it.",
+    path: ["figures", "typst"] },
 ];
 
 const byName = Object.fromEntries(SKILLS.map(s => [s.name, s]));

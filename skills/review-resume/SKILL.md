@@ -1,12 +1,7 @@
 ---
 name: review-resume
 description: >-
-  Review a resume or CV the way a hiring manager at a selective company does:
-  concise, relevant, impact-first, and easy to skim. Use whenever the user asks
-  for resume or CV feedback, shares a resume and asks "thoughts?" or "is this
-  good?", wants bullets rewritten, is applying to a job, or asks for resume
-  tips, even if they don't use the word review. Also use when drafting a resume
-  from scratch or deciding what to cut.
+  Reviews and rewrites resumes and CVs the way a selective hiring manager reads them. Use when the user asks for feedback on a resume, drafts one, or rewrites its bullets.
 ---
 
 # Review a Resume

@@ -1,12 +1,7 @@
 ---
 name: invoke-bot
 description: >-
-  Complete multi-step tasks through subagents and return finished deliverables with
-  a concise outcome summary. Use when the user invokes invoke-bot, asks to delegate
-  an end-to-end job, or wants a Grok Bot-style workflow that coordinates work across
-  files, tools, or apps and brings back the result. Route workers by harness,
-  remaining usage, and configured models; prepare consequential actions for human review. Do not trigger
-  for simple questions or single-step edits unless explicitly requested.
+  Completes an end-to-end job through subagents and returns the finished deliverables. Use when the user invokes invoke-bot or asks to delegate a whole multi-step task, not for simple questions or edits.
 ---
 
 # Invoke Bot

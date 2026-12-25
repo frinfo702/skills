@@ -1,17 +1,7 @@
 ---
 name: hyperparameter-tuning
 description: >-
-  Tune deep learning hyperparameters systematically: start from a simple, fast baseline; run
-  incremental rounds with one narrow goal each; separate scientific, nuisance, and fixed
-  hyperparameters; use quasi-random search; check search-space boundaries and training curves
-  before drawing conclusions; adopt a change only when it beats retrain variance; choose batch
-  size and training length carefully; and fix training instability with warmup and clipping. Use
-  when choosing initial hyperparameters, designing or reading a sweep, deciding whether a change
-  really helps, changing batch size, deciding how long to train, debugging divergence or loss
-  spikes, or reviewing the tuning in a plan, config, or PR, even if the skill is not named.
-  Trigger e.g. "ハイパラ調整", "学習率どうする？", "sweepを設計して", "この探索範囲で大丈夫？",
-  "lossが発散する", "batch sizeを変えたい", "何step学習すればいい？", "この改善は本物？",
-  "/hyperparameter-tuning".
+  Guides systematic tuning of deep learning hyperparameters. Use when choosing initial values, designing or reading a sweep, deciding how long to train or whether a gain is real, or debugging a diverging loss (「ハイパラ調整」).
 ---
 
 # Hyperparameter Tuning

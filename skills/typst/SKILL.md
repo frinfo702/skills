@@ -1,7 +1,7 @@
 ---
 name: typst
 description: >-
-  Write correct Typst code and pick the right packages: the language rules that trip people up (markup vs. code mode, set/show rules, context, units, escaping), which package to use for each job (fletcher diagrams, cetz drawings, cetz-plot plots, tables, sub-figures, code blocks, pseudocode, units, slides, and a field's own notation such as circuit schematics, logic gates or skeletal formulas) or when the built-ins are enough, pinning versions, and compiling and checking the output. Also how to draw figures in Typst and export them to PDF, SVG or PNG for a LaTeX paper, a slide deck or the web. Use whenever Typst code is written, fixed or reviewed, a Typst error or odd layout is to be explained, a package is to be chosen, or a figure, diagram or plot is to be drawn, especially together with the figures skill. Trigger e.g. "Typstで書いて", "Typstのエラー", "このtypstおかしい", "どのパッケージ使えばいい？", "図を描いて", "アーキテクチャ図", "概要図", "パイプラインの図", "Typstで図", "回路図", "論理回路", "構造式", "fletcherで", "cetzで", "プロットをTypstで", "/typst".
+  Writes and fixes Typst code and picks packages. Use when writing Typst, debugging a compile error or layout, or drawing with fletcher or cetz. For what a figure should show, use figures.
 ---
 
 # typst

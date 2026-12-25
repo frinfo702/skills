@@ -1,10 +1,7 @@
 ---
 name: design
 description: >-
-  Use when designing, building or reviewing UI, screens, components, icons,
-  illustrations or visual layouts. Covers how to start rough, design behavior
-  and states rather than static images, verify by rendering, and cut anything
-  that does not serve the user.
+  Designs, builds and reviews UI, screens, components, icons, illustrations and layouts. Use when making or changing anything visual, except paper figures and charts (figures).
 ---
 
 # design

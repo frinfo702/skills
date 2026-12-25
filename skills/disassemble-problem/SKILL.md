@@ -1,7 +1,7 @@
 ---
 name: disassemble-problem
 description: >-
-  Work through a hard problem so that the user ends up understanding it, with the AI as a tool rather than the solver. Based on Terence Tao's advice: don't one-shot a complex problem; disassemble it, think on paper, reassemble it, and use AI for cleanup and for computations whose details don't matter, while knowing when not to use it. Use whenever the user wants to understand or think through something hard rather than just get an answer: a proof, a research question, a paper, a model, a design or career decision, a strategy, a confusing concept. Trigger even when the skill isn't named, e.g. "分解して考えたい", "一緒に考えて", "ちゃんと理解したい", "自分で解きたい", "答えは言わないで", "何から考えればいいかわからない", "help me think through this", "I want to understand this", "don't just give me the answer", "/disassemble-problem". For software design interviews specifically, a grill-me style skill fits better.
+  Coaches the user through a hard problem so they understand it themselves, instead of solving it for them. Use when the user wants to think through or understand a proof, paper, concept or decision, or says not to give the answer (「一緒に考えて」「答えは言わないで」).
 ---
 
 # Disassemble and reassemble

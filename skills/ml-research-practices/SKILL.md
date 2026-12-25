@@ -1,16 +1,7 @@
 ---
 name: ml-research-practices
 description: >-
-  Baseline practices for empirical ML research that hold in almost any project: write the question
-  and decision rule first, freeze a leak-free test set, inspect the data, build a simple baseline
-  and sanity-checked pipeline before the method, change one thing at a time under equal conditions,
-  count only differences beyond rerun variance, suspect bugs before stories, track every run, and
-  report the result before the details. Use when planning, implementing, running, interpreting, or
-  writing up an ML experiment, reviewing training or evaluation code or an experiment PR, comparing
-  a method with a baseline, or when results look too good or too noisy, even if the skill is not
-  named. Trigger e.g. "実験の基本", "まず何をすべき？", "この実験設定大丈夫？",
-  "比較がフェアか見て", "リークしてない？", "学習コードをレビューして",
-  "実験PRをレビューして", "この結果どう読む？", "結果まとめて", "/ml-research-practices".
+  Sets baseline practices for empirical ML research: fair comparisons, no leakage, honest results. Use when planning, running, reviewing or writing up an ML experiment (「この実験設定大丈夫？」). For tuning, use hyperparameter-tuning.
 ---
 
 # ML Research Practices

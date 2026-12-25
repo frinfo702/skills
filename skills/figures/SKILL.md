@@ -1,10 +1,12 @@
 ---
 name: figures
 description: >-
-  Design, make and review figures for any scene: research papers and talks (result plots, ablations, method overviews, Figure 1, result tables), technical docs (architecture, sequence, state and data-flow diagrams for design docs, READMEs, PRs and issues), benchmarks and performance results (latency, throughput, speedups, regressions), and web pages, blog posts and explainers. Use when plotting data or drawing a diagram for a paper, a talk, a doc or a post, choosing a chart type, colors or sizes, exporting for LaTeX, slides or the web, or reviewing an existing figure. Trigger even when the skill is not named, e.g. "図作って", "論文の図", "このプロット綺麗にして", "このグラフどう？", "Figure 1 作りたい", "手法の概要図", "スライド用の図", "camera-ready の図", "アーキテクチャ図", "設計ドキュメントの図", "READMEに図を入れたい", "シーケンス図", "ベンチマーク結果をグラフに", "レイテンシのグラフ", "ブログの図", "/figures". Drawing itself is done with the typst skill; the deck around the figures with the slides skill.
+  Makes and reviews figures (plots, diagrams, result tables) for papers, talks, docs and web pages, drafting with image generation when available and redrawing in Typst. Use when the user wants a figure, chart or diagram drawn, improved or reviewed (「図を作って」「グラフにして」).
 ---
 
 # figures
+
+**Before drawing anything, first check whether you can generate images, both the capability (a built-in image generation tool, as in Codex or Antigravity, or the Gemini API with `GEMINI_API_KEY`) and the remaining quota.**
 
 A figure is an argument: one claim, the evidence for it, and nothing that competes with it. Every rule below follows from that. The rules in this file hold in every scene; each scene adds its own in a reference file. Sizes, widths, the palette and plotting defaults are in `references/specs.md`.
 
@@ -12,7 +14,23 @@ A figure is an argument: one claim, the evidence for it, and nothing that compet
 
 **All text in figures and tables is English**, whatever the language of the document or the conversation: labels, legends, annotations, table headers and cells. Figures get reused across Japanese and English papers, talks, docs and posts, and an English figure never has to be redrawn. Captions and surrounding text follow the document's language.
 
-**Draw with Typst.** Diagrams with fletcher, custom drawings with cetz, data plots with cetz-plot, using the `typst` skill. A field's standard notation, such as circuit schematics, logic gates, skeletal formulas or quantum circuits, is drawn with the package built for it (the `typst` skill lists them), never imitated with boxes and lines. Use matplotlib only for data too large or dense for cetz-plot (thousands of points, images, heatmaps of real data) or a plot that already lives in the experiment or benchmark code. Scene files name the other exceptions.
+## Draft with image generation, finish in Typst
+
+Read the quota from the harness if it shows it; otherwise the first generation call is the check, and a quota or rate-limit error means none. Tell the user which path you are taking.
+
+**Image generation available:**
+
+1. **Draft.** Generate the figure as an image, with the built-in tool if there is one, else `references/nanobanana.md`. The prompt states what to show, component names spelled exactly, reading direction, layout, the palette from `references/specs.md` as hex values, white background, flat style, and "no title, caption or explanatory text; English labels only".
+2. **Feedback.** Show the draft to the user and wait. Revise the image from their comments until they approve the composition. If quota runs out here, go on to step 3 from the latest draft.
+3. **Redraw.** Rewrite the approved draft as Typst (fletcher, or cetz for spatial visuals) with `references/typst-loop.md` in `polish` mode. The draft fixes layout and style only: take names, arrows and structure from the source material, since image models misspell and invent.
+
+**Not available:** draw directly in Typst, with the `typst` skill and `references/typst-loop.md`.
+
+The deliverable is the Typst source and its vector export. If the user asks for Typst only, skip the draft; if they ask for the image only, stop after step 2 and say it is raster.
+
+**Data plots and result tables skip image generation**: an image model invents values. Draw them in Typst or code. Reviewing a figure needs neither.
+
+In Typst: diagrams use fletcher, custom drawings cetz, data plots cetz-plot. A field's standard notation (circuit schematics, logic gates, skeletal formulas, quantum circuits) uses the package built for it, never boxes and lines. Use matplotlib only for data too large or dense for cetz-plot (thousands of points, images, heatmaps of real data) or a plot that already lives in the experiment or benchmark code. Scene files name the other exceptions.
 
 ## Scenes
 
@@ -95,4 +113,4 @@ Every scene. The scene file adds its own items.
 - [ ] Axis labels in words with units; no code names
 - [ ] Calm warm palette: warm neutrals + clay focus + muted role hues (not monochrome, not rainbow); series distinguishable (at most one gray); colors keep their meaning; no red–green; still readable in grayscale
 - [ ] Direct labels or a non-occluding, ordered legend; heatmaps have a colorbar with range and units
-- [ ] Generated by a committed script or source file from logged data, no manual post-editing
+- [ ] Generated by a committed script, source file or prompt (plots from logged data), no manual post-editing

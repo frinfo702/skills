@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Deterministic compiler, preflight verifier, Fletcher/CeTZ debug-overlay renderer,
-and vector PDF/SVG/PNG exporter for the papervizagent skill.
+and vector PDF/SVG/PNG exporter for the figures skill.
 
 Zero third-party dependencies (Python 3 standard library only).
 """

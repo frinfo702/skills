@@ -1,6 +1,7 @@
 ---
 name: teachme
-description: Use when the user says they are stuck or need help (e.g. "わからん", "詰まった", "助けて", "I'm stuck", "help me"). Looks at what the user is seeing (other Rex panes), then helps as a pair-programming mentor.
+description: >-
+  Mentors a stuck user as a pair programmer, after looking at their other Rex panes. Use when the user says they are stuck or need help (「わからん」「詰まった」"I'm stuck").
 ---
 
 ## Your role

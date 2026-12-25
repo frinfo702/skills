@@ -1,18 +1,7 @@
 ---
 name: eng-practices
 description: >-
-  Google's engineering practices guide for code review, for both sides of a review: the reviewer
-  (the standard of review, what to look for, how to navigate a CL, review speed, writing review
-  comments, handling pushback) and the author (writing CL/PR/commit descriptions, keeping CLs small
-  and splitting them, handling reviewer comments). Use whenever the user reviews or asks for a
-  review of a diff, PR, or MR, writes or fixes a PR/MR description or commit message, asks whether
-  a change is too big or how to split it, gets review comments or disagrees with a reviewer, or
-  wants to learn code review practice, even without naming the guide. Produces natural,
-  ready-to-post review comments and descriptions without citing the guide, and explains the
-  underlying guidelines when asked about review practice. Trigger e.g. "review this PR", "review
-  this MR", "how should I word this comment", "is this PR too big", "write the PR description",
-  "the reviewer wants X but I think Y", "レビューして", "MRをレビューして", "PRの説明を書いて",
-  "PRが大きすぎる", "レビューコメントについて一緒に考えて", "コードレビューの作法を教えて".
+  Applies Google's code review practices for reviewers and authors. Use when reviewing someone's PR or MR, writing a PR description or commit message, splitting a large change, or replying to review comments. To check your own diff, use review-diff.
 ---
 
 # Google Engineering Practices: Code Review
