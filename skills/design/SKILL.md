@@ -19,8 +19,11 @@ description: >-
 - Design behavior. List every state the UI can be in (empty, loading, error,
   partial data, overflowing text, idle, and success) along with the hover,
   focus, active, and disabled states of each control. Design every state and
-  the transitions between them, and render a single loading skeleton matching
-  the loaded layout instead of chaining spinners and generic blocks.
+  the transitions between them, render a single loading skeleton matching the
+  loaded layout instead of chaining spinners and generic blocks, and never
+  flash an empty state while loading. Keep tabs and filters in the URL so
+  views are shareable and survive a refresh, and show summaries first with
+  progressive disclosure (such as "Show more") for long lists.
 - Use real content with realistic text lengths and data rather than lorem
   ipsum. Never invent metrics, quotes, logos, customers, or claims of success.
   Label samples and proposals clearly, and wire statuses and counts to real
@@ -74,8 +77,11 @@ Apply these defaults when the existing system or brief does not specify them:
   tables, prices, and counters, and reserve underlines for links.
 - **Spacing and grouping**: Use a consistent spacing scale (such as 4px or 8px
   increments) and apply proximity so space inside a group is smaller than space
-  between groups. Separate sections with whitespace, subtle surface shifts, or
-  hairline borders instead of wrapping every group in a card.
+  between groups. Place each control next to what it changes, pick one
+  alignment per section, give sibling controls the same size, and put padding
+  on the parent rather than on each child. Separate sections with whitespace,
+  subtle surface shifts, or hairline borders instead of wrapping every group in
+  a card, and keep the main content above the fold on a 14-inch laptop.
 - **Action hierarchy**: Give each screen or distinct region at most one primary
   action, and clearly separate primary, secondary, quiet, and destructive
   controls by visual weight.
@@ -91,14 +97,17 @@ system explicitly calls for them.
 
 - Structural devices that encode nothing: eyebrow labels above headings,
   tracked all-caps labels, 01 / 02 / 03 markers on non-sequential content,
-  middle-dot-joined metadata, decorative arrows on link text, monospace used as
-  a "technical" costume, single heading words in a contrasting color, and
-  colored left borders repeated on every card or row without encoding state.
+  separator-joined metadata (such as `·` or `|`; use layout instead),
+  decorative arrows on link text, monospace used as a "technical" costume
+  (reserve it for literal machine text like code, commands, and IDs, never menu
+  options), single heading words in a contrasting color, and colored left
+  borders repeated on every card or row without encoding state.
 - Template-driven composition: grids of identical icon-heading-body cards,
   cards nested inside cards, stock hero metric blocks, and default rows of KPI
   tiles. Compose the layout from the content instead.
 - Decorative surface defaults: gradient text, purple-to-blue gradients,
-  decorative glass and blur effects, glowing halos, and emoji or Unicode
+  decorative glass and blur effects, glowing halos, pulsing dots, generic
+  sparkle icons (pick an icon that matches the meaning), and emoji or Unicode
   glyphs used in place of icons.
 - Explanatory clutter: helper sentences under headings, fields, or buttons
   that merely restate a label, and keyboard shortcuts written out as prose
@@ -106,19 +115,23 @@ system explicitly calls for them.
   control needs a sentence to explain it, redesign the control; keep
   explanatory text only for information the label cannot convey, such as an
   irreversible action.
-- Unsolicited noise: greetings, decorative stat tiles, unrequested banners or
-  product tours, and status badges on normal rows ("On time", "Delivered").
-  Reserve badges for exceptions that need attention ("Delayed").
+- Unsolicited noise: greetings, decorative stat tiles, unactionable counts or
+  timestamps, facts repeated across the same page (show each fact once),
+  unrequested banners or product tours, and status badges on normal rows or
+  plain metadata ("On time", "Delivered"). Reserve badges for exceptions that
+  need attention ("Delayed").
 - Interaction and layout traps: nested modals (keep selection and confirmation
-  inline on a single layer), cute or clever copy ("Let's go!", "Goodbye,
-  clutter!"), layout shift when media or fonts load (reserve final dimensions),
-  tiny "View" links instead of making the whole row clickable with a chevron
-  and hover state, and layouts invented without studying established products
-  that do the same job.
+  inline on a single layer), cute, slogan-like, or "X, not Y" copy ("Let's
+  go!", "Goodbye, clutter!"), layout shift on load, hover, or selection
+  (reserve final dimensions and never change font weight on selection), tiny
+  "View" links instead of making the whole row clickable with a chevron and
+  hover state, and layouts invented without studying established products that
+  do the same job.
 
 Before shipping, remove every element, illustration, icon, or line of copy
-whose removal does not hurt the user experience. When working in CSS, delete
-unused rules and ineffective declarations, and keep gradients, shadows, glows,
+whose removal does not hurt the user experience. When removing UI, also delete
+its obsolete state, handlers, and plumbing. When working in CSS, delete unused
+rules and ineffective declarations, and keep gradients, shadows, glows,
 transitions, transforms, extra border radii, and color overrides only when they
 earn their place. Avoid over-defensive, over-generalized copy and CSS.
 
@@ -159,12 +172,16 @@ Placeholder UI copy is fine as long as it is marked for human review. The
 final wording is always the human's decision.
 
 - Use the user's vocabulary (such as "Notifications") rather than internal
-  system terms (such as "Webhook config").
+  system terms (such as "Webhook config"), with one term per concept across
+  every surface.
 - Name both the action and its object on buttons, as in "Save changes". Keep
   that verb consistent throughout the flow so that "Publish" leads to
   "Published".
 - Write error messages that state what happened and how to fix it, without
-  apology or vagueness. Use empty states to offer the next action.
+  apology or vagueness. Use empty states to state what the user gets from the
+  feature and offer the next action; hide sections that do not apply instead of
+  showing empty containers, except when intentionally surfacing a locked
+  feature or upsell.
 
 ## Review
 
