@@ -11,19 +11,18 @@ description: >-
   photo of a pen drawing, or an export from tldraw or a similar tool.
   - Read the sketch, then restate what you understood (layout, priority of
     elements, anything ambiguous) before building.
-  - Treat the sketch as structure, not style: keep its layout and hierarchy,
+  - Treat the sketch as structure: keep its layout and hierarchy,
     and leave the visual details to the next steps.
   - If the human prefers not to sketch, propose 2–3 rough directions as ASCII
     wireframes and let them pick.
-- Design behavior, not a picture. List every state the UI can be (empty,
+- Design behavior. List every state the UI can be (empty,
   loading, error, partial data, overflow/long text, idle, success) and every
   state of each control (hover, focus, active, disabled), and design each one,
   including the transitions between them.
 - Use real content. No lorem ipsum: use realistic text lengths and data.
   Never invent metrics, quotes, logos, customers or success; mark samples and
-  proposals as such, and wire statuses and counts to real state, not demo
-  data.
-- Build with rules, not magic numbers. Use tokens and layout constraints for
+  proposals as such, and wire statuses and counts to real state.
+- Build with rules. Use tokens and layout constraints for
   spacing, color and type.
 - When tuning is hard (animation, color, spacing), build a small playground
   with sliders instead of guessing values.
@@ -37,8 +36,7 @@ description: >-
   choices in the brief or the existing system win over every rule in this
   skill, the anti-patterns included.
 - Name the subject, the audience and the one job the screen serves. Distinct
-  choices come from the subject's own world, its material and vocabulary, not
-  from a style.
+  choices come from the subject's own world, its material and vocabulary.
 - Match ambition to the screen's mode. A screen where people work (app,
   dashboard, settings) shows ambition as precision, consistency and patterns
   users already know. A screen that persuades or showcases gets one bold,
@@ -120,7 +118,7 @@ chose them.
 - It works under bad conditions (slow network, small screens, offline) before
   it looks polished.
 - It stays within its purpose: no features beyond what was asked.
-- Accessibility is a floor, not a polish step: text contrast at least 4.5:1
+- Accessibility is a floor: text contrast at least 4.5:1
   (3:1 for large text), a visible `:focus-visible` on every interactive
   element, everything reachable by keyboard, touch targets at least 44×44px,
   nothing available on hover only, no horizontal scroll, no text overflow.
@@ -143,9 +141,8 @@ chose them.
 Placeholder UI copy is fine, but mark it for human review. Final wording is
 the human's call.
 
-- Use the user's terms, not the system's: "Notifications", not "Webhook
-  config".
-- A button names its action and object ("Save changes", not "Submit"), and the
+- Use the user's terms ("Notifications").
+- A button names its action and object ("Save changes"), and the
   action keeps that name through the flow: "Publish" leads to "Published".
 - An error states what happened and how to fix it, without apology or
   vagueness. An empty state offers the next action.
