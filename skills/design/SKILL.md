@@ -30,12 +30,7 @@ description: >-
 
 ## Cut before you ship
 
-For each of text, illustration, icon, color and texture, ask: "Can I delete
-this while keeping the user experience?" If yes, delete it. Also remove
-anything that demands attention without being asked for (banners, badges,
-tours, extra notifications).
-
-Check the CSS with the same question: delete every rule no element uses and
+Check the CSS: delete every rule no element uses and
 every declaration that does not change what is drawn. Look especially at
 design CSS (decorative gradients, shadows, glows, transitions, transforms,
 extra radii or color overrides) and remove what does not earn its place.
@@ -48,20 +43,32 @@ We want to avoid over-defensive and over-generalized design from the perspective
 
 ## Anti-patterns
 
-Signs of generated, unconsidered UI. Fix each one on sight.
+The following patterns indicate UI built without deliberate design decisions.
+Remove them wherever they appear.
 
 - Colored left borders on cards or list rows. A stripe per item that encodes
   nothing is decoration; drop it.
-- Helper text under every heading, field and button ("Choose the account you
-  would like to export from"). Keep the labels, delete the sentences.
+- Helper text that explains the UI: sentences under headings, fields and
+  buttons ("Choose the account you would like to export from", "Press once,
+  or press R, to rotate 15°"), or subtitles that restate a label ("Press to
+  set code highlighting" under "Highlight"). Labels stand alone; the
+  control's shape, icon, placement and context carry its meaning. If a
+  control needs a sentence, redesign the control. Explain only what the label
+  cannot show and the user must know, such as an irreversible effect.
+- Keyboard shortcuts written as instructions. Show the shortcut on the
+  control instead: beside the menu item or in its tooltip.
 - Modals opened from modals (dialog → picker → sub-dialog → confirm). Keep one
   layer: pick inline (e.g. an autocomplete in the field) and confirm in place.
 - Cute or clever copy ("Room to breathe", "Goodbye, clutter!", "Let's go!").
   Name things plainly: "Storage", "Deleted files", "Upload files".
-- Greetings, stat tiles and per-row metadata nobody asked for. Critique the
-  screen, then delete again until only the task remains.
-- A badge on every row ("On time", "Delivered"). Badges mark exceptions;
-  show one only where something needs attention ("Delayed").
+- Greetings, stat tiles and per-row metadata nobody asked for. For each text,
+  illustration, icon, color and texture, ask whether it can be deleted while
+  keeping the user experience; if so, delete it. Critique the screen and
+  repeat until only the task remains.
+- Elements that demand attention without being asked for: banners, tours,
+  extra notifications, and a badge on every row ("On time", "Delivered").
+  Badges mark exceptions; show one only where something needs attention
+  ("Delayed").
 - Layout shift: content that jumps when an image, font or data loads. Reserve
   the final size (aspect ratio, fixed height) before the content arrives.
 - A small "View" link as the only target in a list row. Make the whole row the
@@ -82,21 +89,6 @@ Signs of generated, unconsidered UI. Fix each one on sight.
 
 Placeholder UI copy is fine, but mark it for human review. Final wording is
 the human's call.
-
-Do not explain how the UI works in text. No helper sentences under controls
-such as "Press once, or press R, to rotate 15°". The button's shape, icon,
-label, placement, motion and surrounding context carry its meaning. If a
-control needs a sentence to explain it, redesign the control instead of adding
-copy.
-
-Labels stand alone. Name a setting by its label ("Highlight") and do not add a
-subtitle that restates the action ("Press to set code highlighting"). Add an
-explanation only when the label cannot show something the user must know, such
-as an irreversible effect.
-
-Keyboard shortcuts belong on the control, not in prose: a shortcut pair shown
-beside a menu item or in a tooltip. Do not write instructions telling the user
-which key to press.
 
 ## Tools
 
